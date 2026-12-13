@@ -2,6 +2,8 @@
 
 ## Sprint 00
 
+**Status:** Completed. All six tasks are accepted.
+
 | Task | State |
 | --- | --- |
 | 00.01 — Environment Preflight and Repository Inspection | Human-approved with non-blocking caveats. |
@@ -9,7 +11,7 @@
 | 00.03 — Architecture and Network Design | Formally accepted and authorized for local consolidation by the human reviewer in the Task 00.04 instruction. All six ADRs are Accepted. |
 | 00.04 — Security and Reliability Objectives | Formally accepted and authorized for local consolidation by the human reviewer in the Task 00.05 instruction. |
 | 00.05 — Project Overview and Roadmap | Formally accepted and authorized for local consolidation by the human reviewer in the Task 00.06 instruction. |
-| 00.06 — Scope Reconciliation and Sprint 00 Readiness | Authorized by the human reviewer. |
+| 00.06 — Scope Reconciliation and Sprint 00 Readiness | Formally accepted by the human reviewer in the Sprint 00 closure instruction, with documented caveats. |
 
 ## Preflight baseline
 
@@ -18,7 +20,7 @@
 - The kernel configuration and process namespace entry confirmed network namespace support by inspection. Namespace creation and traffic control operations were not tested.
 - The host LAN, IPv6 prefixes, and existing Docker network allocations require comparison with the eventual lab address plan. No lab CIDRs were available for comparison.
 - At preflight, the working tree was empty. Local HEAD pointed to main before the first commit. Origin matched the expected GitHub repository, and the remote announced no refs. The remote default branch remained unverified.
-- Apache 2.0 is the approved license. The license file was absent at preflight and remains outside the 00.02 deliverables.
+- Apache 2.0 is the approved license. The license file was absent at preflight and was outside the 00.02 deliverables and is now present in [LICENSE](LICENSE).
 
 ## Task 00.03 design evidence
 
@@ -44,6 +46,19 @@
 
 - Correction cycle 1 restored the original Sprint 00–09+ sequence, placed Apache 2.0 LICENSE at Sprint 00 closure and moved the technical article after Sprint 08 acceptance. The roadmap records scope gaps for human review. The PRD, accepted ADRs and approved reliability criteria are unchanged.
 
+## Task 00.06 closure review
+
+- Task 00.05 was consolidated in the fourth local commit, (local foundation history).
+- The previously accepted PRD, architecture, ADR-0004, ADR-0005, ADR-0006, README and roadmap were updated to reconcile original scope. The human reviewer formally accepted all 15 requirements and the six reconciled ADRs at Sprint 00 closure. The approved SLI, SLO and experimental protocol document remains unchanged.
+- The official Apache 2.0 text is present. Review coverage, consistency, provenance and links as documentary closure criteria. Mermaid rendering and all operational controls and results remain unverified.
+- The roadmap records [Sprint 01 prerequisites](ROADMAP.md#sprint-01-prerequisites), including Containerlab, Docker access, resource headroom, refreshed CIDR comparison and human authorization.
+
 ## Next action
 
-Consolidate the accepted Task 00.05 documents in the authorized fourth local commit, then prepare Task 00.06 for human review. Follow the approval rules and the [MVP criteria](docs/00-PRD.md).
+Sprint 01 is **Pending Authorization**. The human reviewer authorized only the Sprint 00 closure and its local commit.
+
+## Carried forward
+
+- Containerlab was unavailable at preflight. Confirm current availability and Docker access and validate image provenance, resource headroom and the refreshed CIDR comparison before deploying.
+- Verify namespaces, plane isolation, data-plane probe paths, OSPF timing, resource use, rollback and evidence completeness during separately authorized work. No experiment results have been measured.
+- Mermaid rendering remains unverified. Static syntax and document consistency checks have been performed. Distribution compatibility review remains a public release prerequisite. Follow the approval rules and the [MVP criteria](docs/00-PRD.md).

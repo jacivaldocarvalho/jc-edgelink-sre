@@ -23,6 +23,23 @@ flowchart LR
     controller -->|Write| evidence["Host-local run evidence"]
 ```
 
+## Original stack integration
+
+The [PRD supplement](00-PRD.md#original-scope-supplement) was accepted at Sprint 00 closure. The host-local evidence flow above remains the experiment record. The logical flow below shows the planned telemetry and backend around that record. It does not place a probe on the management plane.
+
+```mermaid
+flowchart LR
+    dataplane["Edge data-plane probe path"] --> blackbox["Blackbox Exporter observations"]
+    blackbox --> prometheus["Prometheus"]
+    prometheus --> grafana["Grafana dashboards"]
+    prometheus --> alerts["Alertmanager"]
+    blackbox --> records["Local run evidence"]
+    records --> sqlite["Local SQLite"]
+    sqlite --> api["Local FastAPI"]
+```
+
+SRE owns observability and alert criteria. Backend Engineering owns FastAPI and SQLite and verifies concordance with run evidence. Network Engineering verifies probe paths. DevSecOps and QA review effective isolation, provenance and reproducibility. The baseline resource figures below apply to the core lab and require measurement with the full stack before integrated acceptance.
+
 ## Flows and boundaries
 
 1. The operator checks addressing and resources, starts the approved topology, and verifies isolation and the healthy baseline.
@@ -62,6 +79,6 @@ Keep signed differences and report host activity that may affect attribution. Co
 | [ADR-0001](adr/0001-local-first.md) | Local container lab | FR-01, NFR-01 |
 | [ADR-0002](adr/0002-routing.md) | Topology and routing | FR-01, FR-02, FR-04 |
 | [ADR-0003](adr/0003-plane-isolation.md) | Management and data isolation | FR-02, NFR-02 |
-| [ADR-0004](adr/0004-observability.md) | Evidence and measurements | FR-03, FR-05, NFR-03 |
-| [ADR-0005](adr/0005-backend-persistence.md) | Host execution and files | FR-03, FR-05, NFR-01, NFR-03 |
-| [ADR-0006](adr/0006-experiment-safety.md) | Fault scope and recovery | FR-04, FR-05, NFR-02 |
+| [ADR-0004](adr/0004-observability.md) | Evidence, observability and alerting | FR-03, FR-05, FR-06, NFR-03 |
+| [ADR-0005](adr/0005-backend-persistence.md) | Host execution, files and local backend | FR-03, FR-05, FR-07, NFR-01, NFR-03 |
+| [ADR-0006](adr/0006-experiment-safety.md) | Fault scope and recovery | FR-04, FR-05, FR-08, NFR-02 |

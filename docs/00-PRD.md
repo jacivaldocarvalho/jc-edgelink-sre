@@ -23,6 +23,19 @@ Build an open-source Network Reliability Engineering lab that shows how three Ed
 | NFR-03 | Make outcomes reproducible and reviewable. | Record component versions, topology revision, probe interval, fault timestamps, and the commands or procedure used. Remove secrets and unrelated host identifiers from shared evidence. |
 | NFR-04 | Release project artifacts under Apache 2.0. | Before public release, verify the license text and check that distribution terms for included artifacts are compatible. |
 
+## Original scope supplement
+
+| ID | Requirement | Acceptance evidence |
+| --- | --- | --- |
+| FR-06 | Provide local observability with Prometheus, Blackbox Exporter and Grafana, and route operational alerts through Alertmanager. Keep the PRD probe series on the data plane. | Match metrics and dashboards to timestamped data-plane observations, verify alert delivery on an approved condition, and retain independent routing and adjacency evidence. |
+| FR-07 | Provide a local FastAPI backend backed by SQLite for access to run records. Preserve the run manifests and original observations. | Verify API responses and SQLite records against the original per-run evidence, including aborted status and persistence across restart. |
+| FR-08 | Support tc/netem for separately authorized lab-only impairment profiles. Preserve the required single-ring-link failure and restoration scenarios. | Record the approved profile, target, observed impairment and rollback. Keep impairment evidence distinct from the core link-failure suite. |
+| NFR-05 | Use pytest and GitHub Actions to verify the backend. Require at least 80% backend statement coverage. | Passing pytest and CI results with a coverage report whose denominator covers the backend source, including unexecuted backend modules. |
+| NFR-06 | Provide a Makefile and versioned inputs for reproducible local development, lab lifecycle and tests. | Reproduce the documented lifecycle and test entry points from a clean checkout using declared prerequisites. |
+| NFR-07 | Prepare a technical article after human acceptance of Sprint 08. Use reviewed, sanitized evidence and obtain separate publication authorization. | Record the Sprint 08 acceptance, trace article claims to verified results and obtain human review before publication. |
+
+The existing [security requirements](03-SECURITY.md) and [reliability criteria](04-SLO-SLI.md) apply to the supplemental scope. Observability, API and storage remain local. Hosted CI verifies the project independently of the local lab runtime. Architectural reconciliation is recorded in [ADR-0004](adr/0004-observability.md), [ADR-0005](adr/0005-backend-persistence.md) and [ADR-0006](adr/0006-experiment-safety.md) and was accepted at Sprint 00 closure.
+
 ## Experimental goals and success criteria
 
 Use one IPv4 reachability probe per second for each ordered Edge pair. Run a 60-second baseline and require every pair to report zero probe loss. Test each ring link separately, returning to a healthy baseline between trials. Record time from fault injection to the first of five consecutive successful probes for each pair. Report losses and the slowest pair per trial. Measure route and adjacency changes separately from traffic recovery.
@@ -31,6 +44,6 @@ The proposed MVP target is recovery within 60 seconds for every pair in all thre
 
 ## Exclusions
 
-The MVP excludes multi-link and router failure scenarios, routing protocols beyond OSPFv2, IPv6 routing, production traffic, capacity benchmarking, and additional platform dependencies.
+The MVP excludes multi-link and router failure scenarios, routing protocols beyond OSPFv2, IPv6 routing, production traffic, capacity benchmarking, and platform dependencies beyond the stack specified above.
 
 See governance for approval gates and [project state](../PROJECT_STATE.md) for current evidence.

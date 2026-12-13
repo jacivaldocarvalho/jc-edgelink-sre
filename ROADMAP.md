@@ -1,6 +1,6 @@
 # JC EdgeLink SRE roadmap
 
-This roadmap records the original sprint sequence and full project scope. The [PRD](docs/00-PRD.md), [accepted ADRs](docs/01-ARCHITECTURE.md#decision-records) and [security and reliability requirements](docs/04-SLO-SLI.md) remain authoritative. Scope gaps require human reconciliation before implementation. [Project state](PROJECT_STATE.md) records current authorization.
+This roadmap records the original sprint sequence and full project scope. The [PRD](docs/00-PRD.md), [accepted ADRs](docs/01-ARCHITECTURE.md#decision-records) and [security and reliability requirements](docs/04-SLO-SLI.md) remain authoritative. The Sprint 00 scope reconciliation is accepted. Implementation requires separate sprint authorization. [Project state](PROJECT_STATE.md) records current authorization.
 
 ## Sprints and gates
 
@@ -8,13 +8,13 @@ Each sprint depends on human acceptance and closure of its predecessor, as appli
 
 | Sprint | Planned deliverables and dependencies | Acceptance evidence |
 | --- | --- | --- |
-| 00 — Planning and Documentation | Preflight, requirements, design, ADRs, security, SLOs and roadmap. Add the approved Apache 2.0 LICENSE at sprint closure. | QA verifies documentation, coverage and approved license text. Human approval required for closure. |
+| 00 — Planning and Documentation | Preflight, requirements, design, ADRs, security, SLOs and roadmap. Include the official [Apache 2.0 LICENSE](LICENSE) in the closure review. | QA verifies documentation, coverage and approved license text. Human approval required for closure. |
 | 01 — Containerlab and FRRouting | Local six-node lab, FRRouting images, repeatable Makefile lifecycle. Requires Containerlab and fresh address and resource checks. | Inventory, mapped links, versioned inputs and a reproducible local deployment and cleanup record. |
 | 02 — OSPF Routing | IPv4 addressing, OSPFv2 and plane isolation. Requires the lab. | Three Full adjacencies, remote Edge routes, six successful ordered data-plane pairs and negative bypass evidence. |
-| 03 — Observability | Prometheus, Blackbox Exporter and Grafana. Requires verified routes and probe isolation. | Traceable data-plane samples, correlated route and adjacency snapshots, and dashboards matching recorded observations. Stack adoption requires the scope gate below. |
+| 03 — Observability | Prometheus, Blackbox Exporter and Grafana. Requires verified routes and probe isolation. | Traceable data-plane samples, correlated route and adjacency snapshots, and dashboards matching recorded observations. Stack adoption follows the accepted scope reconciliation below and requires sprint authorization. |
 | 04 — Failure Injection | Authorized single-link trials and tc/netem for approved lab-only fault profiles. Requires observability and verified rollback. | Target, fault, alternate path, stop and restoration records. Preserve the approved link-down scenario. Extra impairment profiles require human approval. |
 | 05 — SLIs, SLOs, Alerting and Runbooks | Availability and recovery reports, Alertmanager and an operator runbook. Requires traceable trial evidence. | Reconciled probe windows, correct budget and recovery calculations, verified alert delivery and a reviewed diagnosis and restoration procedure. |
-| 06 — Backend and Persistence | FastAPI and SQLite for local backend and persistence. Requires an approved reconciliation with ADR-0005. | Verified API behavior, durable run records and agreement with source observations and run status. |
+| 06 — Backend and Persistence | FastAPI and SQLite for local backend and persistence. Follows the accepted reconciliation with ADR-0005. | Verified API behavior, durable run records and agreement with source observations and run status. |
 | 07 — Testing, Security and CI | pytest, backend coverage of at least 80%, security validation and GitHub Actions. Requires a backend coverage scope before measurement. | Passing tests, statement coverage report for backend code, reviewed security findings and reproducible CI checks using documented Makefile targets. |
 | 08 — Integrated MVP and Technical Article | Integrate and validate the full MVP locally. Draft and publish the technical article only after human acceptance of Sprint 08. Publication requires separate authorization. | Three consecutive passing suites, complete availability evidence, local resource and isolation evidence, and reproduction from a clean checkout. The article uses reviewed, sanitized evidence after acceptance. |
 | 09+ — Future Enhancements | Candidate extensions, including IPv6 evolution, subject to future approval. | Define requirements, ADR updates and acceptance criteria before implementation. |
@@ -44,17 +44,27 @@ ADR identifiers below refer to the [decision register](docs/01-ARCHITECTURE.md#d
 | NFR-02 | 0003, 0006 | 01, 02, 04, 07 | Current host and Docker CIDR comparison, isolation and negative bypass checks, authorized fault target and restoration records. |
 | NFR-03 | 0004, 0005 | 03, 05, 07, 08 | Reproducible, sanitized manifest with component versions, topology revision, cadence, fault timestamps, raw observations and procedure. |
 | NFR-04 | Release policy, no ADR required | 00, 08 | Apache 2.0 LICENSE at Sprint 00 closure and compatibility review for distributed artifacts before public release. |
+| FR-06 | 0003, 0004 | 03, 05 | Data-plane probe metrics, dashboard correlation and verified alert delivery. |
+| FR-07 | 0005 | 06 | API and persistent SQLite records agree with run files, including after restart. |
+| FR-08 | 0006 | 04 | Authorized tc/netem profile, target, observations and rollback evidence. |
+| NFR-05 | CI and quality policy | 07 | Passing pytest and GitHub Actions checks and at least 80% backend statement coverage. |
+| NFR-06 | 0001, 0005 | 01, 07, 08 | Versioned prerequisites and clean-checkout reproduction through Makefile targets. |
+| NFR-07 | Release and evidence policy | After 08 acceptance | Reviewed article with sanitized, verified evidence and separate publication authorization. |
 
-## Original scope and approval gaps
+## Original scope reconciliation
 
-| Original scope | Trace | Gap or decision gate |
+| Original scope | Trace | Reconciliation or remaining gate |
 | --- | --- | --- |
-| Prometheus, Blackbox Exporter, Grafana, Alertmanager | FR-03, FR-05, NFR-03. ADR-0003 and ADR-0004. Sprints 03 and 05. | The PRD does not name this stack and excludes additional platform dependencies. Review it against host-local evidence, data-plane probe isolation and local-only boundaries. |
-| FastAPI and SQLite | FR-03, NFR-03. ADR-0005. Sprint 06. | The accepted MVP uses a host-local runner and files. Its alternatives discuss a network API and database. Approval is required to decide their scope and reconcile the ADR before implementation. |
-| tc/netem | FR-04, NFR-02. ADR-0006. Sprint 04. | The PRD specifies a single-link failure and restoration. Approve any additional impairment profile and its stop and restoration criteria separately. |
-| pytest, backend coverage of at least 80%, GitHub Actions | NFR-01, NFR-03. Sprints 07 and 08. | The PRD does not set tooling or a coverage threshold. CI checks must preserve the local MVP execution and document any hosted verification boundary. |
-| Makefile and reproduction from a clean checkout | NFR-03. Sprints 01, 07 and 08. | The PRD requires reproducible evidence and does not name Makefile targets or clean-checkout acceptance. |
-| Technical article | NFR-03 and NFR-04. After Sprint 08 acceptance. | The PRD does not require publication. Use accepted, sanitized evidence and obtain publication authorization. |
+| Prometheus, Blackbox Exporter, Grafana, Alertmanager | FR-03, FR-05, NFR-03. ADR-0003 and ADR-0004. Sprints 03 and 05. | FR-06 restores the named stack. ADR-0004 preserves the experimental source records and ADR-0003 preserves probe isolation. |
+| FastAPI and SQLite | FR-03, NFR-03. ADR-0005. Sprint 06. | FR-07 and the ADR-0005 reconciliation retain the runner and run files with a local FastAPI and SQLite access layer. |
+| tc/netem | FR-04, NFR-02. ADR-0006. Sprint 04. | FR-08 preserves the required link-down scenario and separates impairment evidence. Approve each additional profile and its rollback separately. |
+| pytest, backend coverage of at least 80%, GitHub Actions | NFR-01, NFR-03. Sprints 07 and 08. | NFR-05 defines the tooling and coverage threshold. Hosted verification remains distinct from the local MVP runtime. |
+| Makefile and reproduction from a clean checkout | NFR-03. Sprints 01, 07 and 08. | NFR-06 defines Makefile and clean-checkout acceptance evidence. |
+| Technical article | NFR-03 and NFR-04. After Sprint 08 acceptance. | NFR-07 requires preparation after Sprint 08 acceptance. Publication requires separate authorization. |
+
+## Sprint 01 prerequisites
+
+Require formal Sprint 00 closure and separate Sprint 01 authorization. Verify Containerlab availability, authorized Docker access and capacity on the target host. Refresh the CIDR comparison and review image provenance and versions, lab-only privileges, isolation and rollback before deployment. Record any missing prerequisite as a deployment blocker. Do not infer operational readiness from documentary acceptance.
 
 ## Availability evidence completeness
 
@@ -71,4 +81,4 @@ Reconcile each eligible slot against one unambiguous success or failure for the 
 | Resource capacity, OSPF timers, namespace operations and restoration remain unverified | Sprints 01, 02 and 08 | Confirm host headroom, isolation and runtime behavior. Measure resource, detection, convergence and recovery results on the target host. |
 | Incomplete or sparse observation windows | Sprints 03, 05 and 08 | Audit scheduled slots, coverage gaps and exclusions before issuing SLO verdicts. |
 | Mermaid rendering unverified and Ansible CLI unverified at preflight | Documentation and any future Ansible use | Render when an authorized renderer is available. Verify the CLI if later work depends on it. |
-| Apache 2.0 file pending | Sprint 00 closure and public release | Add the approved license text at closure and review distribution terms before release. |
+| Distribution review pending | Public release | The official license is present. Review terms of distributed artifacts before release. |

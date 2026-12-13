@@ -10,11 +10,11 @@ The lab will measure reachability, loss and recovery during one ring-link failur
 
 ## Planned delivery
 
-The [roadmap](ROADMAP.md) sequences container deployment, routing, observability, faults, reliability operations, backend, testing and integration. The original scope names Prometheus, Blackbox Exporter, Grafana, Alertmanager, FastAPI, SQLite, tc/netem, pytest, GitHub Actions and a Makefile. Planned verification includes at least 80% backend test coverage and reproduction from a clean checkout. See the [approval gaps](ROADMAP.md#original-scope-and-approval-gaps) for items that need reconciliation with accepted requirements and decisions. The technical article follows human acceptance of Sprint 08.
+The [roadmap](ROADMAP.md) sequences container deployment, routing, observability, faults, reliability operations, backend, testing and integration. The original scope names Prometheus, Blackbox Exporter, Grafana, Alertmanager, FastAPI, SQLite, tc/netem, pytest, GitHub Actions and a Makefile. Planned verification includes at least 80% backend test coverage and reproduction from a clean checkout. See the [scope reconciliation](ROADMAP.md#original-scope-reconciliation) for the changes accepted at Sprint 00 closure. The technical article follows human acceptance of Sprint 08.
 
 ## Status
 
-Sprint 00 is documenting the design and acceptance criteria. The architecture and security and reliability requirements have been accepted. The topology, probes and failure experiments remain planned. Docker was available at preflight, Containerlab was unavailable on PATH, and no operational results have been measured. The approved project license is Apache 2.0. A LICENSE file is planned for Sprint 00 closure.
+The architecture and security and reliability baselines have been accepted. Sprint 00 is complete and Sprint 01 awaits separate authorization. The original stack reconciliation was accepted at Sprint 00 closure. The topology, probes and failure experiments remain planned. Docker was available at preflight, Containerlab was unavailable on PATH, and no operational results have been measured. The approved project license is Apache 2.0. The official text is in [LICENSE](LICENSE).
 
 ## Project references
 
