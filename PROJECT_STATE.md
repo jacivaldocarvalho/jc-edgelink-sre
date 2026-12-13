@@ -7,7 +7,8 @@
 | 00.01 — Environment Preflight and Repository Inspection | Human-approved with non-blocking caveats. |
 | 00.02 — Requirements and Governance | Formally accepted by the human reviewer in the Task 00.03 instruction after QA correction cycle 1. |
 | 00.03 — Architecture and Network Design | Formally accepted and authorized for local consolidation by the human reviewer in the Task 00.04 instruction. All six ADRs are Accepted. |
-| 00.04 — Security and Reliability Objectives | Authorized by the human reviewer. |
+| 00.04 — Security and Reliability Objectives | Formally accepted and authorized for local consolidation by the human reviewer in the Task 00.05 instruction. |
+| 00.05 — Project Overview and Roadmap | Authorized by the human reviewer. |
 
 ## Preflight baseline
 
@@ -26,6 +27,14 @@
 
 - Acceptance caveats: Mermaid rendering was not verified. Isolation, timing and resource usage still require operational validation.
 
+## Task 00.04 design evidence
+
+- Task 00.03 was consolidated in the second local commit, (local foundation history).
+- [Security and experiment safety](docs/03-SECURITY.md) and [service indicators and objectives](docs/04-SLO-SLI.md) are ready for human review. These are documentation deliverables. No operational control or experimental objective has been verified in this task.
+
+- Accepted [reliability criteria](docs/04-SLO-SLI.md): 100% baseline success over 60 seconds per pair, separately from the 99.9% normal-service SLO and 0.1% error budget over a trailing 24-hour window. Fault detection is limited to 30 seconds, restored adjacency to Full within 20 seconds, and service recovery to 60 seconds with five consecutive successful probes. Record OSPF convergence, probe loss, RTT percentiles and jitter as indicators.
+- Experimental acceptance requires three consecutive passing suites, each covering all three single ring-link faults. Mermaid rendering and all operational checks remain unverified. No experimental results have been measured.
+
 ## Next action
 
-Consolidate the accepted Task 00.03 documents in the authorized second local commit, then prepare Task 00.04 documentation for human review. Follow the approval rules and the [MVP criteria](docs/00-PRD.md).
+Consolidate the accepted Task 00.04 documents in the authorized third local commit, then prepare Task 00.05 documentation for human review. Follow the approval rules and the [MVP criteria](docs/00-PRD.md).
