@@ -8,7 +8,8 @@
 | 00.02 — Requirements and Governance | Formally accepted by the human reviewer in the Task 00.03 instruction after QA correction cycle 1. |
 | 00.03 — Architecture and Network Design | Formally accepted and authorized for local consolidation by the human reviewer in the Task 00.04 instruction. All six ADRs are Accepted. |
 | 00.04 — Security and Reliability Objectives | Formally accepted and authorized for local consolidation by the human reviewer in the Task 00.05 instruction. |
-| 00.05 — Project Overview and Roadmap | Authorized by the human reviewer. |
+| 00.05 — Project Overview and Roadmap | Formally accepted and authorized for local consolidation by the human reviewer in the Task 00.06 instruction. |
+| 00.06 — Scope Reconciliation and Sprint 00 Readiness | Authorized by the human reviewer. |
 
 ## Preflight baseline
 
@@ -35,6 +36,14 @@
 - Accepted [reliability criteria](docs/04-SLO-SLI.md): 100% baseline success over 60 seconds per pair, separately from the 99.9% normal-service SLO and 0.1% error budget over a trailing 24-hour window. Fault detection is limited to 30 seconds, restored adjacency to Full within 20 seconds, and service recovery to 60 seconds with five consecutive successful probes. Record OSPF convergence, probe loss, RTT percentiles and jitter as indicators.
 - Experimental acceptance requires three consecutive passing suites, each covering all three single ring-link faults. Mermaid rendering and all operational checks remain unverified. No experimental results have been measured.
 
+## Task 00.05 design evidence
+
+- Task 00.04 was consolidated in the third local commit, (local foundation history).
+- The [README](README.md) summarizes the MVP and current state. The [roadmap](ROADMAP.md) proposes future sprint sequencing and maps all PRD requirements to decisions, planned work and expected evidence.
+- [Availability evidence completeness](ROADMAP.md#availability-evidence-completeness) and [operational follow-up](ROADMAP.md#risks-and-pending-evidence) are documented. Operational results remain unmeasured.
+
+- Correction cycle 1 restored the original Sprint 00–09+ sequence, placed Apache 2.0 LICENSE at Sprint 00 closure and moved the technical article after Sprint 08 acceptance. The roadmap records scope gaps for human review. The PRD, accepted ADRs and approved reliability criteria are unchanged.
+
 ## Next action
 
-Consolidate the accepted Task 00.04 documents in the authorized third local commit, then prepare Task 00.05 documentation for human review. Follow the approval rules and the [MVP criteria](docs/00-PRD.md).
+Consolidate the accepted Task 00.05 documents in the authorized fourth local commit, then prepare Task 00.06 for human review. Follow the approval rules and the [MVP criteria](docs/00-PRD.md).
