@@ -1,0 +1,85 @@
+# Local agent instructions
+AGENT.md
+AGENTS.md
+.agents/
+
+# Python, FastAPI, pytest, coverage and virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.venv/
+venv/
+build/
+dist/
+/.uvicorn.pid
+
+# Docker, Compose, Containerlab and FRRouting runtime state
+/.docker-local/
+/compose.override.local.yml
+/compose.override.local.yaml
+/docker-compose.override.local.yml
+/docker-compose.override.local.yaml
+/clab-*/
+/.containerlab/
+/.frr/
+*.pid
+*.sock
+
+# Prometheus, Grafana and Alertmanager runtime data
+/prometheus-data/
+/grafana-data/
+/alertmanager-data/
+
+# SQLite, Ansible and local automation runtime state
+/.runtime/
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm
+/*.sqlite
+/*.sqlite3
+/*.db
+/data/*.sqlite
+/data/*.sqlite3
+/data/*.db
+*.retry
+/.ansible/
+/.automation-cache/
+/.vault_pass
+
+# Logs, packet captures and raw experiment data
+*.log
+*.pcap
+*.pcapng
+*.cap
+/runs/
+/data/raw/
+/experiments/raw/
+/evidence/raw/
+
+# Secrets and machine-specific settings
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+/secrets/
+
+# IDEs, OS metadata and temporary files
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.swo
+*.tmp
+*~

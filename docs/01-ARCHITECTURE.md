@@ -1,6 +1,6 @@
 # JC EdgeLink SRE architecture
 
-Status: Accepted. The [PRD](00-PRD.md) defines MVP acceptance. Governance defines approval and role boundaries.
+Status: Accepted. The [PRD](00-PRD.md) defines MVP acceptance. The [roadmap](../ROADMAP.md#sprints-and-gates) defines approval gates.
 
 ## Components and interfaces
 

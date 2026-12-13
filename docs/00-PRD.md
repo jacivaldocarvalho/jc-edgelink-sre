@@ -21,7 +21,7 @@ Build an open-source Network Reliability Engineering lab that shows how three Ed
 | NFR-01 | Run locally on Ubuntu 24.04 LTS with 16 GB nominal RAM, without GPU or paid cloud dependencies. | Run the complete MVP on the target host with GPU device access disabled for all lab workloads and no out-of-memory termination. Record baseline and peak host memory use, the effective device configuration showing no GPU access, and the runtime dependency inventory and external service destinations observed during the run to verify that no paid cloud services are required. |
 | NFR-02 | Keep lab addressing and fault actions within the lab boundary. Check CIDRs against host routes and existing Docker networks before deployment. | Record the CIDR comparison and the exact lab link targeted by each experiment. |
 | NFR-03 | Make outcomes reproducible and reviewable. | Record component versions, topology revision, probe interval, fault timestamps, and the commands or procedure used. Remove secrets and unrelated host identifiers from shared evidence. |
-| NFR-04 | Release project artifacts under Apache 2.0. | Before public release, verify the license text and check that distribution terms for included artifacts are compatible. |
+| NFR-04 | Release project artifacts under the MIT License. | Before public release, verify the license text and check that distribution terms for included artifacts are compatible. |
 
 ## Original scope supplement
 
@@ -46,4 +46,4 @@ The proposed MVP target is recovery within 60 seconds for every pair in all thre
 
 The MVP excludes multi-link and router failure scenarios, routing protocols beyond OSPFv2, IPv6 routing, production traffic, capacity benchmarking, and platform dependencies beyond the stack specified above.
 
-See governance for approval gates and [project state](../PROJECT_STATE.md) for current evidence.
+See [roadmap](../ROADMAP.md#sprints-and-gates) for approval gates and [project state](../PROJECT_STATE.md) for current evidence.

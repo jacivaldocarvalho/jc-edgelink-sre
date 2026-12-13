@@ -20,7 +20,7 @@
 - The kernel configuration and process namespace entry confirmed network namespace support by inspection. Namespace creation and traffic control operations were not tested.
 - The host LAN, IPv6 prefixes, and existing Docker network allocations require comparison with the eventual lab address plan. No lab CIDRs were available for comparison.
 - At preflight, the working tree was empty. Local HEAD pointed to main before the first commit. Origin matched the expected GitHub repository, and the remote announced no refs. The remote default branch remained unverified.
-- Apache 2.0 is the approved license. The license file was absent at preflight and was outside the 00.02 deliverables and is now present in [LICENSE](LICENSE).
+- Apache 2.0 was selected at preflight and included at Sprint 00 closure. The subsequent [pre-publication decision](#pre-publication-license-decision) superseded it.
 
 ## Task 00.03 design evidence
 
@@ -50,7 +50,7 @@
 
 - Task 00.05 was consolidated in the fourth local commit, (local foundation history).
 - The previously accepted PRD, architecture, ADR-0004, ADR-0005, ADR-0006, README and roadmap were updated to reconcile original scope. The human reviewer formally accepted all 15 requirements and the six reconciled ADRs at Sprint 00 closure. The approved SLI, SLO and experimental protocol document remains unchanged.
-- The official Apache 2.0 text is present. Review coverage, consistency, provenance and links as documentary closure criteria. Mermaid rendering and all operational controls and results remain unverified.
+- The closure review included the then-approved Apache 2.0 text. Review coverage, consistency, provenance and links as documentary closure criteria. Mermaid rendering and all operational controls and results remain unverified.
 - The roadmap records [Sprint 01 prerequisites](ROADMAP.md#sprint-01-prerequisites), including Containerlab, Docker access, resource headroom, refreshed CIDR comparison and human authorization.
 
 ## Next action
@@ -61,4 +61,11 @@ Sprint 01 is **Pending Authorization**. The human reviewer authorized only the S
 
 - Containerlab was unavailable at preflight. Confirm current availability and Docker access and validate image provenance, resource headroom and the refreshed CIDR comparison before deploying.
 - Verify namespaces, plane isolation, data-plane probe paths, OSPF timing, resource use, rollback and evidence completeness during separately authorized work. No experiment results have been measured.
-- Mermaid rendering remains unverified. Static syntax and document consistency checks have been performed. Distribution compatibility review remains a public release prerequisite. Follow the approval rules and the [MVP criteria](docs/00-PRD.md).
+- Mermaid rendering remains unverified. Static syntax and document consistency checks have been performed. Distribution compatibility review remains a public release prerequisite. Follow the [roadmap approval gates](ROADMAP.md#sprints-and-gates) and the [MVP criteria](docs/00-PRD.md).
+
+
+## Pre-publication license decision
+
+After Sprint 00 closure, the human reviewer selected the [MIT License](LICENSE) for publication of project artifacts, superseding Apache 2.0. NFR-04 and the public-facing documentation reflect this decision. Earlier decisions and commits remain historical records. The approved notice is Copyright (c) 2026 Jacivaldo Carvalho. Review third-party distribution terms before release.
+
+Publication and the previous push authorization are suspended. Approve a sanitized publication candidate before any push. Sprint 01 remains pending authorization.

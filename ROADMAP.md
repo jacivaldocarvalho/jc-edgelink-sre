@@ -4,11 +4,11 @@ This roadmap records the original sprint sequence and full project scope. The [P
 
 ## Sprints and gates
 
-Each sprint depends on human acceptance and closure of its predecessor, as applicable, and explicit authorization to proceed. Review each deliverable against the evidence below. Push requires formal acceptance and explicit authorization under governance.
+Each sprint depends on human acceptance and closure of its predecessor, as applicable, and explicit authorization to proceed. Review each deliverable against the evidence below. Push requires formal acceptance and explicit authorization under the current [publication decision](PROJECT_STATE.md#pre-publication-license-decision).
 
 | Sprint | Planned deliverables and dependencies | Acceptance evidence |
 | --- | --- | --- |
-| 00 — Planning and Documentation | Preflight, requirements, design, ADRs, security, SLOs and roadmap. Include the official [Apache 2.0 LICENSE](LICENSE) in the closure review. | QA verifies documentation, coverage and approved license text. Human approval required for closure. |
+| 00 — Planning and Documentation | Preflight, requirements, design, ADRs, security, SLOs and roadmap. The closure baseline included a license file. See the [subsequent MIT decision](PROJECT_STATE.md#pre-publication-license-decision). | QA verifies documentation, coverage and approved license text. Human approval required for closure. |
 | 01 — Containerlab and FRRouting | Local six-node lab, FRRouting images, repeatable Makefile lifecycle. Requires Containerlab and fresh address and resource checks. | Inventory, mapped links, versioned inputs and a reproducible local deployment and cleanup record. |
 | 02 — OSPF Routing | IPv4 addressing, OSPFv2 and plane isolation. Requires the lab. | Three Full adjacencies, remote Edge routes, six successful ordered data-plane pairs and negative bypass evidence. |
 | 03 — Observability | Prometheus, Blackbox Exporter and Grafana. Requires verified routes and probe isolation. | Traceable data-plane samples, correlated route and adjacency snapshots, and dashboards matching recorded observations. Stack adoption follows the accepted scope reconciliation below and requires sprint authorization. |
@@ -43,7 +43,7 @@ ADR identifiers below refer to the [decision register](docs/01-ARCHITECTURE.md#d
 | NFR-01 | 0001, 0005 | 08 | Complete run with baseline and peak memory, no out-of-memory termination, effective GPU-disabled configuration, dependency inventory and observed external destinations. |
 | NFR-02 | 0003, 0006 | 01, 02, 04, 07 | Current host and Docker CIDR comparison, isolation and negative bypass checks, authorized fault target and restoration records. |
 | NFR-03 | 0004, 0005 | 03, 05, 07, 08 | Reproducible, sanitized manifest with component versions, topology revision, cadence, fault timestamps, raw observations and procedure. |
-| NFR-04 | Release policy, no ADR required | 00, 08 | Apache 2.0 LICENSE at Sprint 00 closure and compatibility review for distributed artifacts before public release. |
+| NFR-04 | Release policy, no ADR required | 00, 08 | [MIT LICENSE](LICENSE) and compatibility review for distributed artifacts before public release. |
 | FR-06 | 0003, 0004 | 03, 05 | Data-plane probe metrics, dashboard correlation and verified alert delivery. |
 | FR-07 | 0005 | 06 | API and persistent SQLite records agree with run files, including after restart. |
 | FR-08 | 0006 | 04 | Authorized tc/netem profile, target, observations and rollback evidence. |
@@ -81,4 +81,4 @@ Reconcile each eligible slot against one unambiguous success or failure for the 
 | Resource capacity, OSPF timers, namespace operations and restoration remain unverified | Sprints 01, 02 and 08 | Confirm host headroom, isolation and runtime behavior. Measure resource, detection, convergence and recovery results on the target host. |
 | Incomplete or sparse observation windows | Sprints 03, 05 and 08 | Audit scheduled slots, coverage gaps and exclusions before issuing SLO verdicts. |
 | Mermaid rendering unverified and Ansible CLI unverified at preflight | Documentation and any future Ansible use | Render when an authorized renderer is available. Verify the CLI if later work depends on it. |
-| Distribution review pending | Public release | The official license is present. Review terms of distributed artifacts before release. |
+| Distribution review pending | Public release | The MIT license and approved copyright notice are present. Review distribution terms before release. |

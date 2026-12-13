@@ -2,7 +2,7 @@
 
 **A local Network Reliability Engineering lab for routing, observability, and controlled failure recovery.**
 
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-2563eb)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2563eb)](LICENSE)
 [![Sprint 00: Completed](https://img.shields.io/badge/Sprint%2000-Completed-15803d)](PROJECT_STATE.md#sprint-00)
 [![Sprint 01: Pending authorization](https://img.shields.io/badge/Sprint%2001-Pending%20authorization-b45309)](PROJECT_STATE.md#next-action)
 
@@ -103,7 +103,7 @@ The [SLI and SLO specification](docs/04-SLO-SLI.md) defines probe loss, RTT perc
 
 | Stage | Scope |
 | --- | --- |
-| Sprint 00 — Completed | Requirements, architecture, security, reliability criteria, roadmap, and Apache 2.0 license. |
+| Sprint 00 — Completed | Requirements, architecture, security, reliability criteria, and roadmap. See the subsequent [license decision](PROJECT_STATE.md#pre-publication-license-decision). |
 | Sprints 01–02 — Pending | Containerlab and FRRouting, then OSPF routing. Sprint 01 requires authorization. |
 | Sprints 03–05 — Planned | Observability, failure injection, SLIs, SLOs, alerting, and runbooks. |
 | Sprints 06–07 — Planned | Backend and persistence, followed by testing, security, and CI. Backend statement coverage of at least 80% is a future acceptance criterion. |
@@ -123,10 +123,10 @@ Start with the [PRD](docs/00-PRD.md) and [topology](docs/02-NETWORK-TOPOLOGY.md)
 | [Architecture](docs/01-ARCHITECTURE.md) and [ADRs](docs/01-ARCHITECTURE.md#decision-records) | Components, interfaces, and accepted decisions |
 | [Network topology](docs/02-NETWORK-TOPOLOGY.md) | Data and management planes, interfaces, routes, and timers |
 | [Security](docs/03-SECURITY.md) and [reliability](docs/04-SLO-SLI.md) | Trust boundaries, safe experiments, and measurement methods |
-| [Roadmap](ROADMAP.md), [project state](PROJECT_STATE.md), and governance | Traceability, approvals, and role ownership |
+| [Roadmap](ROADMAP.md) and [project state](PROJECT_STATE.md) | Traceability and current approvals |
 
 ## Author and License
 
 **Project author:** [jacivaldocarvalho](https://github.com/jacivaldocarvalho), the GitHub account associated with the project repository.
 
-Released under the [Apache License 2.0](LICENSE).
+Project license: [MIT](LICENSE).
