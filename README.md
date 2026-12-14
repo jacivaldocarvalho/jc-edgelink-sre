@@ -10,7 +10,7 @@
 
 JC EdgeLink SRE is an open-source lab designed to show what happens to end-to-end IPv4 traffic when a routed link fails. The planned MVP connects three Edges to three FRRouting routers in an OSPFv2 ring. It runs locally on Ubuntu 24.04 LTS with 16 GB nominal RAM, without a GPU or paid cloud services.
 
-**Current state:** Sprint 00 is complete. Sprint 01 is 87.5% complete. Task 01.07 validated three consecutive six-node lifecycle runs within the sustained resource budget, with routing protocols and forwarding disabled. G05 is cleared. Routed end-to-end paths and experiments remain planned. [Project state](PROJECT_STATE.md#task-0107) records the scope, evidence and caveats.
+**Current state:** Sprint 00 is complete. Sprint 01 is complete (100%). Task 01.07 validated three consecutive six-node lifecycle runs within the sustained resource budget, with routing protocols and forwarding disabled. G05 is cleared. The [Sprint 01 audit](PROJECT_STATE.md#task-0108) accepted the local static CI and visual review of all nine Mermaid diagrams. G06 is cleared and G07 remains blocked. Routed end-to-end paths and experiments remain planned. [Project state](PROJECT_STATE.md#task-0107) records the scope, evidence and caveats.
 
 ## Motivation
 
@@ -37,7 +37,7 @@ An OSPF adjacency change tells an operator that routing state changed. It takes 
 The diagrams describe the accepted design. Docker Compose owns the containers and management bridge. Containerlab attaches the data links through `ext-container`. Probes use Edge data interfaces and traverse the router ring. Run files preserve the source evidence for analysis and the planned local backend.
 
 ```mermaid
-flowchart LR
+flowchart TD
     operator["Local operator"] --> compose["Docker Compose"]
     operator --> clab["Containerlab ext-container"]
     compose --> management["Internal management bridge"]
@@ -105,7 +105,7 @@ The [SLI and SLO specification](docs/04-SLO-SLI.md) defines probe loss, RTT perc
 | Stage | Scope |
 | --- | --- |
 | Sprint 00 — Completed | Requirements, architecture, security, reliability criteria, and roadmap. See the subsequent [license decision](PROJECT_STATE.md#pre-publication-license-decision). |
-| Sprint 01 — In progress | 87.5% complete. Task 01.07 accepted and G05 cleared. Task 01.08 requires separate authorization. |
+| Sprint 01 — Completed | 100% complete. Task 01.08 accepted and G06 cleared. Hosted CI validation follows authorized publication. G07 remains blocked. |
 | Sprint 02 — Planned | OSPF routing and full data-plane isolation tests. |
 | Sprints 03–05 — Planned | Observability, failure injection, SLIs, SLOs, alerting, and runbooks. |
 | Sprints 06–07 — Planned | Backend and persistence, followed by testing, security, and CI. Backend statement coverage of at least 80% is a future acceptance criterion. |

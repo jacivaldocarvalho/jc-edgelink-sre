@@ -20,7 +20,7 @@ Each sprint depends on human acceptance and closure of its predecessor, as appli
 | 09+ — Future Enhancements | Candidate extensions, including IPv6 evolution, subject to future approval. | Define requirements, ADR updates and acceptance criteria before implementation. |
 
 ```mermaid
-flowchart LR
+flowchart TD
     s00["00 Planning"] --> s01["01 Containerlab and FRRouting"] --> s02["02 OSPF Routing"]
     s02 --> s03["03 Observability"] --> s04["04 Failure Injection"]
     s04 --> s05["05 SLIs, SLOs, Alerting and Runbooks"] --> s06["06 Backend and Persistence"]
@@ -64,9 +64,13 @@ ADR identifiers below refer to the [decision register](docs/01-ARCHITECTURE.md#d
 
 ## Sprint 01 prerequisites
 
-Task 01.07 (Operational Validation) is complete. Sprint 01 is 87.5% complete and G05 is cleared. Three consecutive six-node lifecycle runs passed with routing protocols and forwarding disabled. Task 01.08 requires separate authorization and retains Mermaid visual verification. Sprint 02 retains routed paths, adjacency evidence, the full data-plane bypass test and the [consolidated E1 recovery follow-up](PROJECT_STATE.md#sprint-02-e1-recovery-follow-up). See [current state](PROJECT_STATE.md#task-0107).
+Sprint 01 is complete (100%). Task 01.07 cleared G05 and formal acceptance of Task 01.08 cleared G06. Three consecutive six-node lifecycle runs passed with routing protocols and forwarding disabled. The [Task 01.08 audit](PROJECT_STATE.md#task-0108) is accepted. G07 remains blocked pending separate authorization for Sprint 02. [Local Mermaid visual verification](PROJECT_STATE.md#mermaid-visual-validation) passed. Sprint 02 retains routed paths, adjacency evidence, the full data-plane bypass test and the [consolidated E1 recovery follow-up](PROJECT_STATE.md#sprint-02-e1-recovery-follow-up). See [current state](PROJECT_STATE.md#task-0107).
 
 Require formal Sprint 00 closure and separate Sprint 01 authorization. Verify Containerlab availability, authorized Docker access and capacity on the target host. Refresh the CIDR comparison and review image provenance and versions, lab-only privileges, isolation and rollback before deployment. Record any missing prerequisite as a deployment blocker. Do not infer operational readiness from documentary acceptance.
+
+## Early static CI
+
+Task 01.08 brings the shared static checks and GitHub Actions workflow forward from Sprint 07. Local `make ci` covers syntax, workflow policy, topology and documentation. The first hosted run is a post-publication validation after authorized push. Sprint 07 retains the full CI scope, including pytest, backend statement coverage of at least 80%, security validation and CI evidence for the backend. See [local prerequisites and scope](lab/README.md#static-ci).
 
 ## Availability evidence completeness
 
@@ -80,9 +84,8 @@ Reconcile each eligible slot against one unambiguous success or failure for the 
 | --- | --- | --- |
 | Containerlab native destroy leaves external-node artifacts | Sprint 01 | Apply protected D07 teardown. Verify cleanup before Compose down and compare final inventories. |
 | Changing host routes or Docker networks | Sprints 01 and 02 and every experiment | Recheck CIDRs and effective isolation before each deployment. Task 01.05 external-exposure evidence is limited to local configuration, firewall rules and route lookups. |
-| Full-lab resources, routing and isolation remain unverified | Sprints 01, 02 and 08 | Verify host headroom, complete topology and isolation. Measure resource use, convergence and recovery. |
+| Routed isolation and integrated MVP resources remain unverified | Sprints 02 and 08 | Preserve the six-node resource baseline. Verify routed isolation, convergence and recovery, then measure the integrated stack. |
 | FRR conditional risks and shared kernel | G03 and each deployment | Check validity, daemon configuration, digest pins and runtime controls. Track security, upstream alternatives and revocation conditions in [ADR-0007](docs/adr/0007-frr-image-strategy.md). |
 | Incomplete or sparse observation windows | Sprints 03, 05 and 08 | Audit scheduled slots, coverage gaps and exclusions before issuing SLO verdicts. |
-| Mermaid visual rendering unverified | Task 01.08 | Review the rendered diagrams and record the visual results. |
 | Ansible CLI unverified at preflight | Any future Ansible use | Verify the CLI if later work depends on it. |
 | Distribution review pending | Public release | The MIT license and approved copyright notice are present. Review distribution terms before release. |

@@ -1,15 +1,21 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help preflight lab-up lab-status lab-test lab-down
+PYTHON ?= python3
+
+.PHONY: help ci preflight lab-up lab-status lab-test lab-down
 
 help:
 	@printf '%s\n' \
+	  'make ci          Run static repository validation' \
 	  'make preflight   Inspect host, local images, address pools and risk expiry' \
 	  'make lab-up      Authorized owner: start the protected local lab' \
 	  'make lab-status  Authorized owner: inspect topology and effective controls' \
 	  'make lab-test    Authorized owner: check direct links and isolation without OSPF' \
 	  'make lab-down    Authorized owner: verified D07 teardown and reconciliation' \
 	  'See lab/README.md for protected provisioning and failure recovery.'
+
+ci:
+	@"$(PYTHON)" -B scripts/check_ci.py
 
 preflight:
 	@if [ -n "$$FRR_ARCHIVE" ]; then \

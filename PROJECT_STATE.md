@@ -55,13 +55,13 @@
 
 ## Next action
 
-Sprint 01 is **In Progress (87.5%)**. Task 01.07 is complete and G05 is cleared. Task 01.08 requires separate authorization.
+Sprint 01 is **Completed (100%)**. Task 01.08 is complete and G06 is cleared. G07 remains blocked. Publication and Sprint 02 each require separate Project Owner authorization.
 
 ## Carried forward
 
 - Containerlab v0.83.0 was verified after preflight. Before full deployment, recheck Docker access, approved image provenance, resource headroom, CIDR overlap and operational authorization.
 - Verify namespaces, plane isolation, data-plane probe paths, OSPF timing, resource use, rollback and evidence completeness during separately authorized work. No experiment results have been measured.
-- Mermaid visual verification is deferred to Task 01.08. Static syntax and document consistency checks have been performed. Distribution compatibility review remains a public release prerequisite. Follow the [roadmap approval gates](ROADMAP.md#sprints-and-gates) and the [MVP criteria](docs/00-PRD.md).
+- Local Mermaid visual verification passed in [Task 01.08](#mermaid-visual-validation). Distribution compatibility review remains a public release prerequisite. Follow the [roadmap approval gates](ROADMAP.md#sprints-and-gates) and the [MVP criteria](docs/00-PRD.md).
 
 
 ## Pre-publication license decision
@@ -112,7 +112,7 @@ The initial recovery probe miss is retained in the [consolidated Sprint 02 follo
 
 Protected D07 removed the identified link and SSH residues before Compose teardown. Docker and Git inventories matched their baselines. Host comparison normalized only the volatile bridge `gc_timer` in addition to the baseline capture's existing volatile address and route fields. The staging was removed under the lock. The private evidence archive SHA-256 is `bff660ef61e15cefd1fb9265d9958ba6acf15cb475ddcedbc10c2bffebd05bfb`. The recovery probe log SHA-256 is `b659a359329d86e3bc26b4921d9e6dccf0a209771072575ddfa8bef97401cf0b`.
 
-[RA-001, CC14 and the conditional CVE decisions](docs/adr/0007-frr-image-strategy.md) remain in force. See [Task 01.07](#task-0107) for the subsequent resource validation. Task 01.08 and Sprint 02 retain their pending work. Mermaid visual verification remains assigned to Task 01.08.
+[RA-001, CC14 and the conditional CVE decisions](docs/adr/0007-frr-image-strategy.md) remain in force. See [Task 01.07](#task-0107) for the subsequent resource validation. See [Task 01.08](#task-0108) for the audit and remaining Sprint 02 work.
 
 ## Task 01.06
 
@@ -127,11 +127,11 @@ Lifecycle Automation
 
 ### Sprint 02 E1 recovery follow-up
 
-Five initial source-bound R1-to-E1 probe misses followed restoration of the E1 data interface: one in Task 01.05, one in Task 01.06, and one in each of the three Task 01.07 cycles. Task 01.05 later received 2/2 replies in both directions after revalidating resource identities. Task 01.06 recorded one miss before both directions passed within the bounded retry sequence. In Task 01.07, both directions passed on the next recovery attempt in each cycle. The cause and exact recovery time remain undetermined. Track these as one Sprint 02 follow-up by correlating carrier, neighbor state, routing events and timestamped probes against the approved recovery criteria. Full routed bypass validation and Mermaid visual review in Task 01.08 remain pending.
+Five initial source-bound R1-to-E1 probe misses followed restoration of the E1 data interface: one in Task 01.05, one in Task 01.06, and one in each of the three Task 01.07 cycles. Task 01.05 later received 2/2 replies in both directions after revalidating resource identities. Task 01.06 recorded one miss before both directions passed within the bounded retry sequence. In Task 01.07, both directions passed on the next recovery attempt in each cycle. The cause and exact recovery time remain undetermined. Track these as one Sprint 02 follow-up by correlating carrier, neighbor state, routing events and timestamped probes against the approved recovery criteria. Full routed bypass validation remains pending.
 
 ## Task 01.07
 
-**Status: Completed.** The Project Owner approved formal closure after the CPU budget re-audit. Sprint 01 is 87.5% complete and G05 is cleared. Task 01.08, including Mermaid visual verification, requires separate authorization.
+**Status: Completed.** The Project Owner approved formal closure after the CPU budget re-audit. Sprint 01 is 87.5% complete and G05 is cleared. At that closure, Task 01.08 still required separate authorization.
 
 Preflight passed. The approved Makefile completed three consecutive cycles of startup, status, functional and isolation tests, and teardown. Every cycle verified six containers, six links, twelve IPv4 data interfaces and the applicable effective controls. [RA-001, CC14 and the conditional CVE decisions](docs/adr/0007-frr-image-strategy.md) remained in force. The protected lifecycle applied the integral lock and D07 postconditions before Compose down. Git, Docker and host inventories reconciled after each cycle. Host comparison normalized the volatile bridge GC timer under the accepted D07 procedure.
 
@@ -150,3 +150,32 @@ The verified private evidence manifest SHA-256 is `ce8afe1375f6a184d08b25f30e76f
 1. `3283a0d8f8ee0ae64723a81e4d41d1a92df3f0204821342b5ea6695fb778573b`
 2. `c3d8ef71d2b486cb5979e24d0cb1471048c4e2f21ef25139987da7581725cfd4`
 3. `cec8bbeea9bc6a670cdd0cc1c14796f5ada349a5dd19cf464e4767d6707935eb`
+
+## Task 01.08
+
+**Status: Completed.** The Project Owner accepted the integrated audit, local visual validation of all nine Mermaid diagrams, and the initial GitHub Actions workflow. Sprint 01 is 100% complete and G06 is cleared. G07 remains blocked pending separate Sprint 02 authorization.
+
+| Audit area | Result | Evidence and scope |
+| --- | --- | --- |
+| Topology and reproducibility | PASS | FR-01 and NFR-06 trace to the [approved topology](docs/02-NETWORK-TOPOLOGY.md), versioned Compose and Containerlab inputs, and Tasks 01.04–01.07. NFR-01 and NFR-02 have six-node evidence within the local unrouted scope. NFR-03 retains private, hash-addressed records. Integrated MVP acceptance remains future work. |
+| Evidence integrity | PASS | Reconciled the Alpine and FRR SBOMs, approved OCI archive, D07 archive, Tasks 01.04–01.06 archives and supplemental logs, and all 17 files of the Task 01.07 manifest. Git object integrity also passed. |
+| Conditional security controls | PASS within audited scope | [ADR-0007](docs/adr/0007-frr-image-strategy.md) remains authoritative. RA-001 applies only to R1–R3, with the CC14 writable FRR root exception and `no-new-privileges` for both node types. Preserve the CVE scope, expiry and revocation criteria, effective checks per deployment and integral D07 teardown. |
+| Documentation | PASS for source review | English documentation, local references and the topology, isolation, approval and recovery diagram sources were reviewed. |
+| Mermaid rendering | PASS locally | All nine tracked diagrams passed [visual review](#mermaid-visual-validation) in Mermaid 11.12.2. GitHub-hosted rendering was outside this check. |
+| Static CI | PASS locally | [make ci](lab/README.md#static-ci) checks repository syntax, workflow policy, topology and local documentation references. Run the hosted workflow as a post-publication validation after authorized push. Sprint 07 retains full CI, pytest, backend statement coverage of at least 80%, and security validation. |
+
+Sprint 02 retains Full OSPFv2 adjacency, remote Edge routes, all six ordered data-plane probe paths, routed isolation and negative bypass evidence, restoration timing and the [consolidated E1 follow-up](#sprint-02-e1-recovery-follow-up). The local firewall and cloud evidence retains its previously documented limits. D07 and the deployment security checks recur with every run.
+
+### Mermaid visual validation
+
+Rendered and visually inspected all nine tracked diagrams using the official [Mermaid 11.12.2 release](https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4011.12.2) in local Chromium. The temporary npm archive matched the registry's SHA-512 integrity value. Its SHA-256 was `c4ab1840638b1735135090c667382e89cc353b46b56761514a3d0a8a80963832`.
+
+| Source | Diagrams | Visual result |
+| --- | ---: | --- |
+| [README](README.md) | 2 | Architecture flow and six-node ring. Narrowed the architecture diagram by using a top-down layout. |
+| [Roadmap](ROADMAP.md) | 1 | Sprint dependencies and article gate. A top-down layout preserves legibility at reduced widths. |
+| [Architecture](docs/01-ARCHITECTURE.md) | 2 | Clear Compose and Containerlab responsibilities and observability flow. |
+| [Network topology](docs/02-NETWORK-TOPOLOGY.md) | 1 | Six links and twelve endpoints agree with the IPv4 table and versioned topology. |
+| [Security](docs/03-SECURITY.md), [SLIs and SLOs](docs/04-SLO-SLI.md), and [ADR-0003](docs/adr/0003-plane-isolation.md) | 3 | Legible rollback, recovery and plane boundaries consistent with the approved text. |
+
+The final render had no content outside the SVG viewports. Temporary renderer, browser profile and output files were removed.
