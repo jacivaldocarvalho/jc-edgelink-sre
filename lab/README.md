@@ -33,3 +33,52 @@ Before any lab operation, check RA-001 validity, conditional CVE scope, availabl
 ## Static review
 
 `docker compose -f lab/compose.yaml config --quiet` renders and validates the Compose configuration without starting the lab. Validate the Containerlab YAML and compare every endpoint and IPv4 address with the approved topology. Review config paths, disabled daemons, role permissions and image pins before re-audit. The assisted run verified deployment, read-only config loading, effective namespace controls and teardown. Recheck those controls on each authorized deployment.
+
+## Lifecycle commands
+
+| Command | Behavior |
+| --- | --- |
+| `make help` | Lists the supported targets. |
+| `make preflight` | Runs an unprivileged, read-only review of the host, local images, Compose config, address pools and maximum risk expiry. Set `FRR_ARCHIVE` to the already acquired OCI archive if the approved derivative is absent from Docker. |
+| `make lab-up` | The Project Owner authenticates, then the protected supervisor captures baselines, prepares the pinned local images, creates and starts Compose, checks effective controls, attaches the six pairs and assigns the twelve data IPv4 addresses. A second request on a healthy active lab reports and verifies its state. |
+| `make lab-status` | The authenticated owner inspects the current phase, container IDs where available, link/carrier state, IPv4 and effective runtime controls. |
+| `make lab-test` | Checks all direct links and the no-OSPF boundary. It cuts and restores only E1's data interface under the lifecycle lock, checks both directions and host management reachability, and records bounded recovery rechecks. |
+| `make lab-down` | Rechecks ownership and uses the D07 gate before Compose down. It reconciles the temporary image alias/import and the host and Docker inventories, then retains private evidence. Repeating it after successful teardown checks that the lab is down. |
+
+### Protected prerequisites and authorization
+
+G05 remains blocked. [Task 01.06](../PROJECT_STATE.md#task-0106) records the accepted assisted validation of all six targets and the supervisor correction. Future operational runs require separate approval. The protected verifier reuses the D07 namespace and residue checks and the six-node topology and isolation procedures from Tasks 01.04–01.05. They use the validated Linux amd64 Ubuntu 24.04 host, GNU Make, Python with `os.setns`, Docker Engine 29.10.1, Compose v5.8.0 and the approved Containerlab v0.83.0 binary. The protected actions also use iproute2, iputils ping, util-linux `setpriv` and the host firewall inspection utilities already used during Task 01.05. No target downloads images or packages or builds an image. An unprivileged preflight may defer Docker storage free-space inspection when the Docker data directory is protected.
+
+After authorization, the Project Owner provisions `/usr/local/lib/jc-edgelink-sre` as `root:root` mode `0700` under protected ancestors. Copy `compose.yaml`, `topology.clab.yml`, `configs/frr/` and the files in `lab/lifecycle/` into that directory, with the lifecycle files at its root. Use reviewed root-owned copies, never symlinks or automatic synchronization from the checkout. Stage the approved executable as `containerlab` and the local verified OCI archive as `frr.oci.tar` mode `0600` if needed. The archive and configs are outside Git at runtime.
+
+Provide a reviewed `SHA256SUMS` with exactly the following relative inputs. Verify these hashes independently against the approved snapshot before copying. The protected supervisor checks them on every request.
+
+```text
+compose.yaml
+topology.clab.yml
+plan.json
+containerlab
+configs/frr/daemons
+configs/frr/vtysh.conf
+configs/frr/r1.conf
+configs/frr/r2.conf
+configs/frr/r3.conf
+d07.py
+support.py
+topology.py
+isolation.py
+preflight.py
+lifecycle.py
+```
+
+Reuse `/usr/local/jc-edgelink-d07-locks/jc-edgelink-sre.lock`, a protected regular file owned by root with mode `0600`. Preserve its inode. If provisioning on a new authorized host, create it once without overwriting another file.
+
+The Project Owner records the separately approved operational scope in root-owned `authorization.json`. Record the authorized operator's numeric `operator_uid`, `approved_on` and `expires_on` as ISO dates, `scope` as `jc-edgelink-sre lifecycle without dynamic routing`, and `risk_reviewed` as `true` after checking current RA-001, CC14 and residual CVE conditions. The supervisor treats expiration as an exclusive date. Set it no later than the earliest applicable approval or risk expiry, with an upper bound of 2027-03-13. This record is local and outside Git. Schedule teardown before expiry. Expiration blocks new startup and tests and leaves the authorized teardown path available. The Makefile invokes only the protected entry point with interactive sudo authentication and never runs checkout code as root.
+
+### Teardown and recovery
+
+The supervisor uses a root-only local Unix socket and holds the canonical lock from startup through teardown, including idle intervals between Make targets. It accepts only the named lifecycle actions and serializes requests. Keep independent Docker or networking writers out of the lab. The lock is advisory. If the supervisor is lost, a new supervisor allows inspection and teardown only for an existing state. Direct workers are guarded against supervisor loss. Docker requests already submitted can outlive their client, so wait for them to settle and reconcile the recorded identities before retrying. No lock takeover or forced replacement is used.
+
+On failure, keep the protected active state and read `make lab-status`. Use `make lab-down` for the authorized rollback. A pre-attachment rollback checks Compose ownership and absence of data links. After attachment, the protected manifest verifies each veth pair, reciprocal namespace identity and SSH ownership/hash. The guard rejects unverified or half-attached pairs. If a cut was interrupted, restoration must match its saved intent before teardown. The supervisor checks absence of link and SSH residues and the exact lab sandbox set before Compose down. It verifies inventory equivalence before archiving the active state under the private `history/` directory. Preserve evidence and seek operator review if an identity, external inventory or firewall condition differs. Do not prune or issue a separate Compose down to bypass the gate.
+
+The isolation test targets only lab addresses. It evaluates the Task 01.05 Docker iptables layout and stops for review if that layout differs. External-client behavior, routed bypass, OSPF, BGP, OSPFv3 and full-lab resource acceptance remain outside this lifecycle validation. Recovery probing allows a bounded recheck and reports misses. The two initial E1 recovery misses are tracked in one [Sprint 02 follow-up](../PROJECT_STATE.md#sprint-02-e1-recovery-follow-up).

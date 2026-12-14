@@ -1,0 +1,195 @@
+{
+  "nodes": {
+    "e1": {
+      "name": "jc-edgelink-e1",
+      "image": "docker.io/library/alpine@sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d",
+      "caps": [
+        "NET_RAW"
+      ],
+      "readonly": true,
+      "management": "10.203.45.5",
+      "mounts": []
+    },
+    "e2": {
+      "name": "jc-edgelink-e2",
+      "image": "docker.io/library/alpine@sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d",
+      "caps": [
+        "NET_RAW"
+      ],
+      "readonly": true,
+      "management": "10.203.45.6",
+      "mounts": []
+    },
+    "e3": {
+      "name": "jc-edgelink-e3",
+      "image": "docker.io/library/alpine@sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d",
+      "caps": [
+        "NET_RAW"
+      ],
+      "readonly": true,
+      "management": "10.203.45.7",
+      "mounts": []
+    },
+    "r1": {
+      "name": "jc-edgelink-r1",
+      "image": "jc-edgelink-frr:approved-17f17419eec9",
+      "caps": [
+        "DAC_OVERRIDE",
+        "NET_ADMIN",
+        "NET_BIND_SERVICE",
+        "NET_RAW",
+        "SETGID",
+        "SETUID",
+        "SYS_ADMIN"
+      ],
+      "readonly": false,
+      "management": "10.203.45.2",
+      "mounts": [
+        {
+          "source": "configs/frr/daemons",
+          "target": "/etc/frr/daemons"
+        },
+        {
+          "source": "configs/frr/vtysh.conf",
+          "target": "/etc/frr/vtysh.conf"
+        },
+        {
+          "source": "configs/frr/r1.conf",
+          "target": "/etc/frr/frr.conf"
+        }
+      ]
+    },
+    "r2": {
+      "name": "jc-edgelink-r2",
+      "image": "jc-edgelink-frr:approved-17f17419eec9",
+      "caps": [
+        "DAC_OVERRIDE",
+        "NET_ADMIN",
+        "NET_BIND_SERVICE",
+        "NET_RAW",
+        "SETGID",
+        "SETUID",
+        "SYS_ADMIN"
+      ],
+      "readonly": false,
+      "management": "10.203.45.3",
+      "mounts": [
+        {
+          "source": "configs/frr/daemons",
+          "target": "/etc/frr/daemons"
+        },
+        {
+          "source": "configs/frr/vtysh.conf",
+          "target": "/etc/frr/vtysh.conf"
+        },
+        {
+          "source": "configs/frr/r2.conf",
+          "target": "/etc/frr/frr.conf"
+        }
+      ]
+    },
+    "r3": {
+      "name": "jc-edgelink-r3",
+      "image": "jc-edgelink-frr:approved-17f17419eec9",
+      "caps": [
+        "DAC_OVERRIDE",
+        "NET_ADMIN",
+        "NET_BIND_SERVICE",
+        "NET_RAW",
+        "SETGID",
+        "SETUID",
+        "SYS_ADMIN"
+      ],
+      "readonly": false,
+      "management": "10.203.45.4",
+      "mounts": [
+        {
+          "source": "configs/frr/daemons",
+          "target": "/etc/frr/daemons"
+        },
+        {
+          "source": "configs/frr/vtysh.conf",
+          "target": "/etc/frr/vtysh.conf"
+        },
+        {
+          "source": "configs/frr/r3.conf",
+          "target": "/etc/frr/frr.conf"
+        }
+      ]
+    }
+  },
+  "pairs": [
+    [
+      {
+        "name": "jc-edgelink-r1",
+        "ifname": "eth1",
+        "ipv4": "10.203.44.1/30"
+      },
+      {
+        "name": "jc-edgelink-r2",
+        "ifname": "eth1",
+        "ipv4": "10.203.44.2/30"
+      }
+    ],
+    [
+      {
+        "name": "jc-edgelink-r2",
+        "ifname": "eth2",
+        "ipv4": "10.203.44.5/30"
+      },
+      {
+        "name": "jc-edgelink-r3",
+        "ifname": "eth1",
+        "ipv4": "10.203.44.6/30"
+      }
+    ],
+    [
+      {
+        "name": "jc-edgelink-r3",
+        "ifname": "eth2",
+        "ipv4": "10.203.44.9/30"
+      },
+      {
+        "name": "jc-edgelink-r1",
+        "ifname": "eth2",
+        "ipv4": "10.203.44.10/30"
+      }
+    ],
+    [
+      {
+        "name": "jc-edgelink-r1",
+        "ifname": "eth3",
+        "ipv4": "10.203.44.17/30"
+      },
+      {
+        "name": "jc-edgelink-e1",
+        "ifname": "eth1",
+        "ipv4": "10.203.44.18/30"
+      }
+    ],
+    [
+      {
+        "name": "jc-edgelink-r2",
+        "ifname": "eth3",
+        "ipv4": "10.203.44.21/30"
+      },
+      {
+        "name": "jc-edgelink-e2",
+        "ifname": "eth1",
+        "ipv4": "10.203.44.22/30"
+      }
+    ],
+    [
+      {
+        "name": "jc-edgelink-r3",
+        "ifname": "eth3",
+        "ipv4": "10.203.44.25/30"
+      },
+      {
+        "name": "jc-edgelink-e3",
+        "ifname": "eth1",
+        "ipv4": "10.203.44.26/30"
+      }
+    ]
+  ]
+}

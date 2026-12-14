@@ -64,7 +64,7 @@ ADR identifiers below refer to the [decision register](docs/01-ARCHITECTURE.md#d
 
 ## Sprint 01 prerequisites
 
-Task 01.05 (Network Isolation) is complete. Sprint 01 is 62.5% complete and G05 remains blocked. The six-node isolation trial used disabled forwarding and no dynamic routing protocols or external client probes. Tasks 01.06–01.08 retain their remaining work, including Mermaid visual verification in Task 01.08. Sprint 02 retains routed paths, adjacency evidence and the full data-plane bypass test. It will also track the initial E1 recovery probe failure, whose cause and recovery time were undetermined. See [current state](PROJECT_STATE.md#task-0105).
+Task 01.06 (Lifecycle Automation) is complete. Sprint 01 is 75% complete and G05 remains blocked. The six-node lifecycle passed assisted validation with routing protocols and forwarding disabled. Tasks 01.07–01.08 retain their remaining work, including Mermaid visual verification in Task 01.08. Sprint 02 retains routed paths, adjacency evidence, the full data-plane bypass test and the [consolidated E1 recovery follow-up](PROJECT_STATE.md#sprint-02-e1-recovery-follow-up). See [current state](PROJECT_STATE.md#task-0106).
 
 Require formal Sprint 00 closure and separate Sprint 01 authorization. Verify Containerlab availability, authorized Docker access and capacity on the target host. Refresh the CIDR comparison and review image provenance and versions, lab-only privileges, isolation and rollback before deployment. Record any missing prerequisite as a deployment blocker. Do not infer operational readiness from documentary acceptance.
 

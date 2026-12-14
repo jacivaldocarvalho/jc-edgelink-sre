@@ -55,7 +55,7 @@
 
 ## Next action
 
-Sprint 01 is **In Progress (62.5%)**. Task 01.05 is complete and G05 remains blocked. Task 01.06 requires separate authorization.
+Sprint 01 is **In Progress (75%)**. Task 01.06 is complete and G05 remains blocked. Task 01.07 requires separate authorization.
 
 ## Carried forward
 
@@ -94,7 +94,7 @@ Network Topology
 - Effective controls were verified across 21 processes. The FRR baseline loaded with OSPFv2, BGP, OSPFv3 and forwarding disabled. RA-001, the CC14 writable FRR root exception and conditional CVE decisions remain in force.
 - Native Containerlab destroy left veth and SSH artifacts. Protected D07 verified six link pairs and sandbox identities, removed the residues, and gated Compose teardown. The Docker and Git baselines matched, and the host comparison normalized only the volatile bridge `gc_timer` field.
 - The operator archived evidence and removed the staging under the persistent lock. The first attempt stopped when the lock was occupied. After release and reacquisition, the lock inode and staging ownership were verified. No concurrent operation was observed. The interval between lock holders had no continuous lock protection.
-- The private operational evidence archive SHA-256 is `3b5164c60eef2802f05c415d5e44105ec4daea22c0fb29ad4f13400fd25265b7`. The six-node run verified direct connectivity. See [Task 01.05](#task-0105) for the subsequent isolation evidence. Tasks 01.06–01.08 and Sprint 02 retain their pending work.
+- The private operational evidence archive SHA-256 is `3b5164c60eef2802f05c415d5e44105ec4daea22c0fb29ad4f13400fd25265b7`. The six-node run verified direct connectivity. See [Task 01.05](#task-0105) for the subsequent isolation evidence. See [Task 01.06](#task-0106) for lifecycle automation. Tasks 01.07–01.08 and Sprint 02 retain their pending work.
 
 ## Task 01.05
 
@@ -108,8 +108,23 @@ Network Isolation
 | CC08 | PASS for observed local controls. No published ports or non-loopback TCP/UDP listeners were observed. Docker firewall rules showed IPv4 boundary drops for the management bridge, with no overriding rules in DOCKER-USER. Off-link IPv4 and IPv6 route lookups were rejected on all six nodes. The trial did not use external clients or transmit probes to outside destinations. |
 | CC10 | PASS for the approved interfaces, IPv4 addresses and connected routes on all six nodes. Wrong-plane ingress and remote Edge route lookups were rejected in the unrouted baseline. |
 
-The first R1-to-E1 positive probe after restoring the link failed. The cause and recovery time remain undetermined. After reacquiring the lifecycle lock and verifying the container, bridge and veth identities, the targeted follow-up passed 2/2 probes in each direction. Sprint 02 will track the original failure alongside routed bypass and convergence validation.
+The initial recovery probe miss is retained in the [consolidated Sprint 02 follow-up](#sprint-02-e1-recovery-follow-up).
 
 Protected D07 removed the identified link and SSH residues before Compose teardown. Docker and Git inventories matched their baselines. Host comparison normalized only the volatile bridge `gc_timer` in addition to the baseline capture's existing volatile address and route fields. The staging was removed under the lock. The private evidence archive SHA-256 is `bff660ef61e15cefd1fb9265d9958ba6acf15cb475ddcedbc10c2bffebd05bfb`. The recovery probe log SHA-256 is `b659a359329d86e3bc26b4921d9e6dccf0a209771072575ddfa8bef97401cf0b`.
 
-[RA-001, CC14 and the conditional CVE decisions](docs/adr/0007-frr-image-strategy.md) remain in force. Keep the remaining lifecycle and operational validation in Tasks 01.06–01.08 and Sprint 02. Mermaid visual verification remains assigned to Task 01.08.
+[RA-001, CC14 and the conditional CVE decisions](docs/adr/0007-frr-image-strategy.md) remain in force. Keep the remaining operational validation in Tasks 01.07–01.08 and Sprint 02. Mermaid visual verification remains assigned to Task 01.08.
+
+## Task 01.06
+
+Lifecycle Automation
+
+**Status: Completed.** The Project Owner accepted the [Makefile lifecycle](lab/README.md#lifecycle-commands) and the assisted revalidation. Sprint 01 is 75% complete. G05 remains blocked. Task 01.07 requires separate authorization.
+
+- LA-001–LA-003 were resolved in correction cycle 1/3. The supervisor read the per-request `archive` flag before initialization on the success path. The resulting `UnboundLocalError` closed the client connection without a response and released the lifecycle lock while the lab was active. Initializing `archive = False` for every request fixed that path without changing the architecture. Targeted regressions reproduced the original exception, EOF and lock release and then verified responses, exception handling, exclusion, recovery and idempotence with simulated lab actions.
+- Operational evidence covers all six Make targets. A second `lab-up` preserved node IDs, PIDs, sandboxes and bridge membership. Active status and isolation tests passed. The Project Owner interrupted the idle supervisor, and the recovered supervisor read the intact topology, rejected a new up request and completed guarded teardown. The interruption released the lock. Recovery reacquired the same lock and confirmed resource identities, with no observed concurrent mutation. A second `lab-down` confirmed the lab was already down.
+- The six-node execution preserved [RA-001, CC14 and the conditional CVE decisions](docs/adr/0007-frr-image-strategy.md). The effective allowlists, confinement, disabled forwarding and absence of OSPFv2, BGP and OSPFv3 were verified. D07 postconditions passed before Compose down. Host, Docker and Git reconciled with their baselines, with bridge `gc_timer` normalized in addition to the baseline capture's volatile address and route fields.
+- Restricted evidence SHA-256 values: operational archive `59281191c5faacc4e05498509b3495471318738c842c331484a40c526d7f8b4e`, original failure reproduction `457b6241c0294a0890c431f1e4a4ecefd07de0c31f4909c96963eb2dbabb1073`, and passing regression log `c2b26947bc7528a070abbd9e687ac27fa4f35db6a0cbfa3b801e8a6cc652ba3c`.
+
+### Sprint 02 E1 recovery follow-up
+
+Both Tasks 01.05 and 01.06 recorded an initial source-bound R1-to-E1 probe miss after restoring E1's data interface. Task 01.05 later received 2/2 replies in both directions after revalidating resource identities. Task 01.06 recorded one miss before both directions passed within the bounded retry sequence. The cause and exact recovery time remain undetermined. Track these as one Sprint 02 follow-up by correlating carrier, neighbor state, routing events and timestamped probes against the approved recovery criteria. Full routed bypass validation and Mermaid visual review in Task 01.08 remain pending.
