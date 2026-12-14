@@ -64,7 +64,7 @@ ADR identifiers below refer to the [decision register](docs/01-ARCHITECTURE.md#d
 
 ## Sprint 01 prerequisites
 
-Task 01.03 (Container Images) is complete and G03 is cleared by the Project Owner. Sprint 01 is 37.5% complete. The approved minimum integration and D07 records support the architecture decision, with later full-topology validation still required. Tasks 01.04–01.05 require separate authorization to implement and verify node/link ownership, address scope, lifecycle and isolation. Sprint 02 requires routing and adjacency evidence and the full data-plane bypass test. See [current state](PROJECT_STATE.md#task-0103).
+Task 01.04 (Network Topology) is complete and G04 is cleared by the Project Owner. Sprint 01 is 50% complete. The assisted validation covered six nodes, six links, twelve data IPv4 interfaces and protected D07 teardown. Tasks 01.05–01.08 retain their remaining implementation and validation work, with Mermaid visual verification assigned to Task 01.08. Sprint 02 retains routed paths, adjacency evidence and the full data-plane bypass test. See [current state](PROJECT_STATE.md#task-0104).
 
 Require formal Sprint 00 closure and separate Sprint 01 authorization. Verify Containerlab availability, authorized Docker access and capacity on the target host. Refresh the CIDR comparison and review image provenance and versions, lab-only privileges, isolation and rollback before deployment. Record any missing prerequisite as a deployment blocker. Do not infer operational readiness from documentary acceptance.
 

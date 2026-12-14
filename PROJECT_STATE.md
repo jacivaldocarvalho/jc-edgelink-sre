@@ -55,7 +55,7 @@
 
 ## Next action
 
-Sprint 01 is **In Progress (37.5%)**. Task 01.03 is complete and G03 is cleared. Task 01.04 requires separate authorization.
+Sprint 01 is **In Progress (50%)**. Task 01.04 is complete and G04 is cleared. Task 01.05 requires separate authorization.
 
 ## Carried forward
 
@@ -82,4 +82,16 @@ Container Images
 - [Residual CVE decision](docs/adr/0007-frr-image-strategy.md#residual-cve-decision): CVE-2026-140044 is not applicable to the audited digests. CVE-2026-120221, CVE-2026-120033 and CVE-2026-119776 were conditionally accepted with the approved scope, controls and revocation triggers, no later than 2027-03-13.
 - Restricted evidence includes Stage A acquisition and SBOM, Stage B build and audit, Stage C startup and inventory, and CCV-A/B1/B2/C control records. The protected D07 evidence archive SHA-256 is `bd6af974402cafc85250324ed2dbe797620afbe691f91cae260f5d1ce9212092`. D07 verified recovery, idempotence, guard refusal and final inventories. The host comparison excluded the volatile bridge `gc_timer` only.
 
-G03 is cleared. Tasks 01.04–01.05 retain the pending full-topology, lifecycle and isolation checks. Sprint 02 retains routing, adjacencies and full data-plane bypass validation. Task 01.08 owns Mermaid visual verification. Each subsequent operational scope requires separate authorization.
+G03 was cleared at Task 01.03 closure. See [Task 01.04](#task-0104) for the later topology evidence.
+
+## Task 01.04
+
+Network Topology
+
+**Status: Completed.** The Project Owner formally accepted the assisted validation and cleared G04.
+
+- [Compose and Containerlab topology](lab/README.md) ran temporarily with three FRRouting routers and three Alpine Edges. The six links and twelve data IPv4 interfaces matched the approved plan. Direct, source-bound probes passed in both directions on every link.
+- Effective controls were verified across 21 processes. The FRR baseline loaded with OSPFv2, BGP, OSPFv3 and forwarding disabled. RA-001, the CC14 writable FRR root exception and conditional CVE decisions remain in force.
+- Native Containerlab destroy left veth and SSH artifacts. Protected D07 verified six link pairs and sandbox identities, removed the residues, and gated Compose teardown. The Docker and Git baselines matched, and the host comparison normalized only the volatile bridge `gc_timer` field.
+- The operator archived evidence and removed the staging under the persistent lock. The first attempt stopped when the lock was occupied. After release and reacquisition, the lock inode and staging ownership were verified. No concurrent operation was observed. The interval between lock holders had no continuous lock protection.
+- The private operational evidence archive SHA-256 is `3b5164c60eef2802f05c415d5e44105ec4daea22c0fb29ad4f13400fd25265b7`. The six-node run verified direct connectivity. Tasks 01.05–01.08 retain lifecycle and other pending checks, including Mermaid visual review in Task 01.08. Sprint 02 retains routed connectivity, adjacencies and full data-plane bypass validation.

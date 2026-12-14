@@ -1,0 +1,30 @@
+name: jc-edgelink-sre
+
+mgmt:
+  skip-when-unused: true
+
+topology:
+  defaults:
+    network-mode: none
+  nodes:
+    jc-edgelink-r1: {kind: ext-container}
+    jc-edgelink-r2: {kind: ext-container}
+    jc-edgelink-r3: {kind: ext-container}
+    jc-edgelink-e1: {kind: ext-container}
+    jc-edgelink-e2: {kind: ext-container}
+    jc-edgelink-e3: {kind: ext-container}
+  # IPv4 fields declare the address plan for the authorized host-side assignment.
+  # Containerlab v0.83.0 only wires these ext-container endpoints.
+  links:
+    - endpoints: ["jc-edgelink-r1:eth1", "jc-edgelink-r2:eth1"]
+      ipv4: ["10.203.44.1/30", "10.203.44.2/30"]
+    - endpoints: ["jc-edgelink-r2:eth2", "jc-edgelink-r3:eth1"]
+      ipv4: ["10.203.44.5/30", "10.203.44.6/30"]
+    - endpoints: ["jc-edgelink-r3:eth2", "jc-edgelink-r1:eth2"]
+      ipv4: ["10.203.44.9/30", "10.203.44.10/30"]
+    - endpoints: ["jc-edgelink-r1:eth3", "jc-edgelink-e1:eth1"]
+      ipv4: ["10.203.44.17/30", "10.203.44.18/30"]
+    - endpoints: ["jc-edgelink-r2:eth3", "jc-edgelink-e2:eth1"]
+      ipv4: ["10.203.44.21/30", "10.203.44.22/30"]
+    - endpoints: ["jc-edgelink-r3:eth3", "jc-edgelink-e3:eth1"]
+      ipv4: ["10.203.44.25/30", "10.203.44.26/30"]

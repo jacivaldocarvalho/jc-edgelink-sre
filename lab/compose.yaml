@@ -1,0 +1,139 @@
+name: jc-edgelink-sre
+
+x-node: &node
+  platform: linux/amd64
+  pull_policy: never
+  privileged: false
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+    - apparmor=docker-default
+  restart: "no"
+  pids_limit: 80
+  sysctls:
+    net.ipv4.ip_forward: "0"
+    net.ipv6.conf.all.forwarding: "0"
+    net.ipv6.conf.default.forwarding: "0"
+
+x-router: &router
+  <<: *node
+  # This offline alias requires a verified OCI descriptor before Compose create.
+  image: jc-edgelink-frr:approved-17f17419eec9
+  cap_add:
+    - DAC_OVERRIDE
+    - NET_ADMIN
+    - NET_BIND_SERVICE
+    - NET_RAW
+    - SETGID
+    - SETUID
+    - SYS_ADMIN
+  read_only: false
+  mem_limit: 512m
+
+x-edge: &edge
+  <<: *node
+  image: docker.io/library/alpine@sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d
+  cap_add: [NET_RAW]
+  read_only: true
+  mem_limit: 256m
+  command: ["sleep", "infinity"]
+
+services:
+  r1:
+    <<: *router
+    container_name: jc-edgelink-r1
+    hostname: r1
+    networks:
+      management:
+        interface_name: eth0
+        ipv4_address: 10.203.45.2
+    configs:
+      - source: frr_daemons
+        target: /etc/frr/daemons
+      - source: frr_vtysh
+        target: /etc/frr/vtysh.conf
+      - source: r1_config
+        target: /etc/frr/frr.conf
+
+  r2:
+    <<: *router
+    container_name: jc-edgelink-r2
+    hostname: r2
+    networks:
+      management:
+        interface_name: eth0
+        ipv4_address: 10.203.45.3
+    configs:
+      - source: frr_daemons
+        target: /etc/frr/daemons
+      - source: frr_vtysh
+        target: /etc/frr/vtysh.conf
+      - source: r2_config
+        target: /etc/frr/frr.conf
+
+  r3:
+    <<: *router
+    container_name: jc-edgelink-r3
+    hostname: r3
+    networks:
+      management:
+        interface_name: eth0
+        ipv4_address: 10.203.45.4
+    configs:
+      - source: frr_daemons
+        target: /etc/frr/daemons
+      - source: frr_vtysh
+        target: /etc/frr/vtysh.conf
+      - source: r3_config
+        target: /etc/frr/frr.conf
+
+  e1:
+    <<: *edge
+    container_name: jc-edgelink-e1
+    hostname: e1
+    networks:
+      management:
+        interface_name: eth0
+        ipv4_address: 10.203.45.5
+
+  e2:
+    <<: *edge
+    container_name: jc-edgelink-e2
+    hostname: e2
+    networks:
+      management:
+        interface_name: eth0
+        ipv4_address: 10.203.45.6
+
+  e3:
+    <<: *edge
+    container_name: jc-edgelink-e3
+    hostname: e3
+    networks:
+      management:
+        interface_name: eth0
+        ipv4_address: 10.203.45.7
+
+configs:
+  frr_daemons:
+    file: ./configs/frr/daemons
+  frr_vtysh:
+    file: ./configs/frr/vtysh.conf
+  r1_config:
+    file: ./configs/frr/r1.conf
+  r2_config:
+    file: ./configs/frr/r2.conf
+  r3_config:
+    file: ./configs/frr/r3.conf
+
+networks:
+  management:
+    driver: bridge
+    internal: true
+    enable_ipv6: false
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+    ipam:
+      config:
+        - subnet: 10.203.45.0/28
+          gateway: 10.203.45.1

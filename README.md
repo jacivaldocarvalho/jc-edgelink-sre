@@ -10,7 +10,7 @@
 
 JC EdgeLink SRE is an open-source lab designed to show what happens to end-to-end IPv4 traffic when a routed link fails. The planned MVP connects three Edges to three FRRouting routers in an OSPFv2 ring. It runs locally on Ubuntu 24.04 LTS with 16 GB nominal RAM, without a GPU or paid cloud services.
 
-**Current state:** Sprint 00 is complete. Sprint 01 image and minimum integration validation is documented and Task 01.03 (Container Images) is complete, Sprint 01 is 37.5% complete, and G03 has been cleared. The full six-node deployment, routing and experiments remain planned. [Project state](PROJECT_STATE.md#task-0103) records evidence and gates.
+**Current state:** Sprint 00 is complete. Sprint 01 is 50% complete. Task 01.04 validated the six-node topology, direct links and protected teardown, and G04 is cleared. Routed end-to-end paths and experiments remain planned. [Project state](PROJECT_STATE.md#task-0104) records evidence and gates.
 
 ## Motivation
 
@@ -105,7 +105,7 @@ The [SLI and SLO specification](docs/04-SLO-SLI.md) defines probe loss, RTT perc
 | Stage | Scope |
 | --- | --- |
 | Sprint 00 — Completed | Requirements, architecture, security, reliability criteria, and roadmap. See the subsequent [license decision](PROJECT_STATE.md#pre-publication-license-decision). |
-| Sprint 01 — In progress | 37.5% complete. Task 01.03 accepted and G03 cleared. Task 01.04 requires separate authorization. |
+| Sprint 01 — In progress | 50% complete. Task 01.04 accepted and G04 cleared. Task 01.05 requires separate authorization. |
 | Sprint 02 — Planned | OSPF routing and full data-plane isolation tests. |
 | Sprints 03–05 — Planned | Observability, failure injection, SLIs, SLOs, alerting, and runbooks. |
 | Sprints 06–07 — Planned | Backend and persistence, followed by testing, security, and CI. Backend statement coverage of at least 80% is a future acceptance criterion. |
@@ -115,7 +115,7 @@ The [roadmap](ROADMAP.md) tracks sprint gates and expected evidence. The [projec
 
 ## Getting Started
 
-Start with the [PRD](docs/00-PRD.md) and [topology](docs/02-NETWORK-TOPOLOGY.md) to review the design. Before deployment, the [Sprint 01 prerequisites](ROADMAP.md#sprint-01-prerequisites) call for authorization, Containerlab availability, Docker access, host capacity, and a fresh CIDR check. Docker was accessible at preflight. Containerlab v0.83.0 was subsequently verified in assisted trials. Full-lab deployment and test entry points are planned work. See the [approved lab images](lab/images/frr/README.md#approved-image-identities).
+Start with the [PRD](docs/00-PRD.md) and [topology](docs/02-NETWORK-TOPOLOGY.md) to review the design. Before deployment, the [Sprint 01 prerequisites](ROADMAP.md#sprint-01-prerequisites) call for authorization, Containerlab availability, Docker access, host capacity, and a fresh CIDR check. Docker was accessible at preflight. Containerlab v0.83.0 was subsequently verified in assisted trials. The [six-node topology](lab/README.md) was validated in a temporary assisted session. Permanent lifecycle entry points remain planned work. See the [approved lab images](lab/images/frr/README.md#approved-image-identities).
 
 ## Documentation
 
