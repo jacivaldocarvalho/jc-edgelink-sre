@@ -55,7 +55,7 @@
 
 ## Next action
 
-Sprint 01 is **Completed (100%)**. Task 01.08 is complete and G06 is cleared. G07 remains blocked. Publication and Sprint 02 each require separate Project Owner authorization.
+Sprint 01 is **Completed (100%)**. Task 01.08 is complete and G06 is cleared. G07 is complete. Sprint 02 requires separate Project Owner authorization.
 
 ## Carried forward
 
@@ -153,7 +153,9 @@ The verified private evidence manifest SHA-256 is `ce8afe1375f6a184d08b25f30e76f
 
 ## Task 01.08
 
-**Status: Completed.** The Project Owner accepted the integrated audit, local visual validation of all nine Mermaid diagrams, and the initial GitHub Actions workflow. Sprint 01 is 100% complete and G06 is cleared. G07 remains blocked pending separate Sprint 02 authorization.
+**Status: Completed.** The Project Owner accepted the integrated audit, local visual validation of all nine Mermaid diagrams, and the initial GitHub Actions workflow. Sprint 01 is 100% complete and G06 is cleared.
+
+The Project Owner authorized the G07 publication retry on 2026-12-14 after updating GitHub CLI authentication with the `workflow` scope. Git used the updated credential and published six commits by fast-forward from `9817bb2f9e11b7a7ae4e53d2b07cd5e3d245dcfc` to `ad48982150377c81879cbae4f653e4682f09bd0e`. The local and remote `main` tips matched after the push. Local push protections remained configured, with a process-scoped exception for publication. The hosted [Static CI run](https://github.com/jacivaldocarvalho/jc-edgelink-sre/actions/runs/49269650028) passed for the published commit. Sprint 02 remains pending separate authorization.
 
 | Audit area | Result | Evidence and scope |
 | --- | --- | --- |
