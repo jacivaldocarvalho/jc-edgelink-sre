@@ -64,7 +64,7 @@ ADR identifiers below refer to the [decision register](docs/01-ARCHITECTURE.md#d
 
 ## Sprint 01 prerequisites
 
-Task 01.04 (Network Topology) is complete and G04 is cleared by the Project Owner. Sprint 01 is 50% complete. The assisted validation covered six nodes, six links, twelve data IPv4 interfaces and protected D07 teardown. Tasks 01.05–01.08 retain their remaining implementation and validation work, with Mermaid visual verification assigned to Task 01.08. Sprint 02 retains routed paths, adjacency evidence and the full data-plane bypass test. See [current state](PROJECT_STATE.md#task-0104).
+Task 01.05 (Network Isolation) is complete. Sprint 01 is 62.5% complete and G05 remains blocked. The six-node isolation trial used disabled forwarding and no dynamic routing protocols or external client probes. Tasks 01.06–01.08 retain their remaining work, including Mermaid visual verification in Task 01.08. Sprint 02 retains routed paths, adjacency evidence and the full data-plane bypass test. It will also track the initial E1 recovery probe failure, whose cause and recovery time were undetermined. See [current state](PROJECT_STATE.md#task-0105).
 
 Require formal Sprint 00 closure and separate Sprint 01 authorization. Verify Containerlab availability, authorized Docker access and capacity on the target host. Refresh the CIDR comparison and review image provenance and versions, lab-only privileges, isolation and rollback before deployment. Record any missing prerequisite as a deployment blocker. Do not infer operational readiness from documentary acceptance.
 
@@ -79,7 +79,7 @@ Reconcile each eligible slot against one unambiguous success or failure for the 
 | Item | Affected gate | Required follow-up |
 | --- | --- | --- |
 | Containerlab native destroy leaves external-node artifacts | Sprint 01 | Apply protected D07 teardown. Verify cleanup before Compose down and compare final inventories. |
-| Changing host routes or Docker networks | Sprints 01 and 02 and every experiment | Recheck CIDRs before deployment and validate effective management isolation and data-plane probe paths. |
+| Changing host routes or Docker networks | Sprints 01 and 02 and every experiment | Recheck CIDRs and effective isolation before each deployment. Task 01.05 external-exposure evidence is limited to local configuration, firewall rules and route lookups. |
 | Full-lab resources, routing and isolation remain unverified | Sprints 01, 02 and 08 | Verify host headroom, complete topology and isolation. Measure resource use, convergence and recovery. |
 | FRR conditional risks and shared kernel | G03 and each deployment | Check validity, daemon configuration, digest pins and runtime controls. Track security, upstream alternatives and revocation conditions in [ADR-0007](docs/adr/0007-frr-image-strategy.md). |
 | Incomplete or sparse observation windows | Sprints 03, 05 and 08 | Audit scheduled slots, coverage gaps and exclusions before issuing SLO verdicts. |

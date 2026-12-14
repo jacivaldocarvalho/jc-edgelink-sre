@@ -1,6 +1,6 @@
 # Six-node lab topology
 
-Task 01.04 defines the lab inputs. The earlier one-router, one-Edge trial established the minimum integration pattern. The subsequent assisted six-node validation and G04 decision are recorded in [project state](../PROJECT_STATE.md#task-0104).
+Task 01.04 defines the lab inputs. The earlier one-router, one-Edge trial established the minimum integration pattern. The assisted six-node topology validation and G04 decision are recorded in [Task 01.04](../PROJECT_STATE.md#task-0104). [Task 01.05](../PROJECT_STATE.md#task-0105) records isolation validation with routing disabled, the external-client testing limit and the E1 recovery caveat. G05 remains blocked.
 
 ## Ownership and dependencies
 

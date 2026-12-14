@@ -55,7 +55,7 @@
 
 ## Next action
 
-Sprint 01 is **In Progress (50%)**. Task 01.04 is complete and G04 is cleared. Task 01.05 requires separate authorization.
+Sprint 01 is **In Progress (62.5%)**. Task 01.05 is complete and G05 remains blocked. Task 01.06 requires separate authorization.
 
 ## Carried forward
 
@@ -94,4 +94,22 @@ Network Topology
 - Effective controls were verified across 21 processes. The FRR baseline loaded with OSPFv2, BGP, OSPFv3 and forwarding disabled. RA-001, the CC14 writable FRR root exception and conditional CVE decisions remain in force.
 - Native Containerlab destroy left veth and SSH artifacts. Protected D07 verified six link pairs and sandbox identities, removed the residues, and gated Compose teardown. The Docker and Git baselines matched, and the host comparison normalized only the volatile bridge `gc_timer` field.
 - The operator archived evidence and removed the staging under the persistent lock. The first attempt stopped when the lock was occupied. After release and reacquisition, the lock inode and staging ownership were verified. No concurrent operation was observed. The interval between lock holders had no continuous lock protection.
-- The private operational evidence archive SHA-256 is `3b5164c60eef2802f05c415d5e44105ec4daea22c0fb29ad4f13400fd25265b7`. The six-node run verified direct connectivity. Tasks 01.05–01.08 retain lifecycle and other pending checks, including Mermaid visual review in Task 01.08. Sprint 02 retains routed connectivity, adjacencies and full data-plane bypass validation.
+- The private operational evidence archive SHA-256 is `3b5164c60eef2802f05c415d5e44105ec4daea22c0fb29ad4f13400fd25265b7`. The six-node run verified direct connectivity. See [Task 01.05](#task-0105) for the subsequent isolation evidence. Tasks 01.06–01.08 and Sprint 02 retain their pending work.
+
+## Task 01.05
+
+Network Isolation
+
+**Status: Completed.** The Project Owner accepted the assisted six-node isolation validation. Sprint 01 is 62.5% complete. G05 remains blocked, and Task 01.06 requires separate authorization.
+
+| Control | Accepted result and scope |
+| --- | --- |
+| CC07 | PASS with OSPFv2, BGP, OSPFv3 and IPv4/IPv6 forwarding disabled. The isolated management bridge remained reachable from the host to all six nodes while source-bound probes failed in both directions across the disabled E1–R1 data link. |
+| CC08 | PASS for observed local controls. No published ports or non-loopback TCP/UDP listeners were observed. Docker firewall rules showed IPv4 boundary drops for the management bridge, with no overriding rules in DOCKER-USER. Off-link IPv4 and IPv6 route lookups were rejected on all six nodes. The trial did not use external clients or transmit probes to outside destinations. |
+| CC10 | PASS for the approved interfaces, IPv4 addresses and connected routes on all six nodes. Wrong-plane ingress and remote Edge route lookups were rejected in the unrouted baseline. |
+
+The first R1-to-E1 positive probe after restoring the link failed. The cause and recovery time remain undetermined. After reacquiring the lifecycle lock and verifying the container, bridge and veth identities, the targeted follow-up passed 2/2 probes in each direction. Sprint 02 will track the original failure alongside routed bypass and convergence validation.
+
+Protected D07 removed the identified link and SSH residues before Compose teardown. Docker and Git inventories matched their baselines. Host comparison normalized only the volatile bridge `gc_timer` in addition to the baseline capture's existing volatile address and route fields. The staging was removed under the lock. The private evidence archive SHA-256 is `bff660ef61e15cefd1fb9265d9958ba6acf15cb475ddcedbc10c2bffebd05bfb`. The recovery probe log SHA-256 is `b659a359329d86e3bc26b4921d9e6dccf0a209771072575ddfa8bef97401cf0b`.
+
+[RA-001, CC14 and the conditional CVE decisions](docs/adr/0007-frr-image-strategy.md) remain in force. Keep the remaining lifecycle and operational validation in Tasks 01.06–01.08 and Sprint 02. Mermaid visual verification remains assigned to Task 01.08.

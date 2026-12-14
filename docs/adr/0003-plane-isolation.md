@@ -32,7 +32,7 @@ Docker Compose owns the internal management bridge and its endpoints. Containerl
 
 Apply the [topology test procedure](../02-NETWORK-TOPOLOGY.md#negative-bypass-test). Accept isolation only when the probes involving the disconnected Edge fail in both directions while the management plane remains reachable from the host. Retain the timestamped data and management results and verify the healthy baseline after restoring the access interface.
 
-In the minimum integration trial, removing the single data link stopped source-bound data probes in both directions while management stayed reachable between the two nodes. Full host-to-Edge reachability, the six-node bypass test and isolation under OSPF routing remain separate acceptance checks.
+In the minimum integration trial, removing the single data link stopped source-bound data probes in both directions while management stayed reachable between the two nodes. The subsequent [six-node Task 01.05 trial](../../PROJECT_STATE.md#task-0105) confirmed host reachability to all management addresses during the E1 data-link cut. Wrong-plane and off-link route lookups were rejected with forwarding and dynamic routing disabled. No external client probed the lab. The first recovery probe failed for an undetermined reason, followed by successful targeted probes in both directions. The full routed bypass and recovery checks remain Sprint 02 work.
 
 ## Alternatives considered
 
