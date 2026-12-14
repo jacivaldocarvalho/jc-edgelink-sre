@@ -6,7 +6,7 @@ Status: Accepted. The [PRD](00-PRD.md) defines MVP acceptance. The [roadmap](../
 
 | Component | Owner | Interface and responsibility |
 | --- | --- | --- |
-| Ubuntu host, Docker and Containerlab | Architect, with DevSecOps review | Local operator invokes the lab lifecycle and inspects container state. Deployment creates exactly six nodes. |
+| Ubuntu host, Docker Compose and Containerlab | Architect, with DevSecOps review | Compose owns the six planned containers and internal management bridge. Containerlab attaches the data links to the Compose containers via `ext-container`. |
 | Three FRRouting routers | Network Engineer | OSPFv2 on ring interfaces. IPv4 forwarding between the three Edge access networks. Local router inspection supplies adjacency and route snapshots. |
 | Three Edges | Backend Engineer | Lightweight IPv4 endpoints. Each originates and answers probes on its data interface and emits timestamped outcomes. |
 | Local run controller and evidence files | SRE owns the procedure. Backend Engineer owns the probe records. | Host-local execution requests and returns output through the container runtime. The controller aligns events and persists run evidence on the host. |
@@ -14,14 +14,19 @@ Status: Accepted. The [PRD](00-PRD.md) defines MVP acceptance. The [roadmap](../
 
 ```mermaid
 flowchart LR
-    operator["Local operator"] --> containerlab["Containerlab"]
-    containerlab --> runtime["Docker runtime"]
+    operator["Local operator"] --> compose["Docker Compose"]
+    compose -->|Own containers and management bridge| runtime["Docker Engine"]
+    operator --> containerlab["Containerlab ext-container"]
+    containerlab -->|Attach data links| edges
+    containerlab -->|Attach data links| routers
     operator --> controller["Host-local run controller"]
     controller -->|Execute and collect| runtime
     runtime -->|Manage| edges["Three Edges"]
     runtime -->|Manage| routers["Three FRRouting routers"]
     controller -->|Write| evidence["Host-local run evidence"]
 ```
+
+The approved [image and lifecycle decision](adr/0007-frr-image-strategy.md) was validated with one FRRouting router, one Alpine Edge and one data link. The protected teardown keeps Compose resources available until link and host-artifact cleanup pass. Full six-node deployment, routing and resource measurements remain separate acceptance criteria.
 
 ## Original stack integration
 
@@ -82,3 +87,4 @@ Keep signed differences and report host activity that may affect attribution. Co
 | [ADR-0004](adr/0004-observability.md) | Evidence, observability and alerting | FR-03, FR-05, FR-06, NFR-03 |
 | [ADR-0005](adr/0005-backend-persistence.md) | Host execution, files and local backend | FR-03, FR-05, FR-07, NFR-01, NFR-03 |
 | [ADR-0006](adr/0006-experiment-safety.md) | Fault scope and recovery | FR-04, FR-05, FR-08, NFR-02 |
+| [ADR-0007](adr/0007-frr-image-strategy.md) | Image provenance, Compose integration and protected teardown. Accepted at Task 01.03 closure. | FR-01, FR-02, NFR-01, NFR-02 |

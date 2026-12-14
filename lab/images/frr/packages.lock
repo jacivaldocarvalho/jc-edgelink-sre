@@ -1,0 +1,16 @@
+# sha256 package version filename source
+762d658b351f5854816a2586af41b0f260797359208c29bf211aabf592829ae9 libcrypto3 3.5.10-r0 libcrypto3-3.5.10-r0.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/libcrypto3-3.5.10-r0.apk
+58198ddd87e8689edb21ebae5ac4d11034b2ad0bf032befea9740be13c61d872 libexpat 2.11.0-r0 libexpat-2.11.0-r0.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/libexpat-2.11.0-r0.apk
+63fb6e08815d6b72bc2792cce9fb8dd5b1c5952e0624915ca8324919dd50e497 libpcre2-16 10.46-r1 libpcre2-16-10.46-r1.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/libpcre2-16-10.46-r1.apk
+78d642fc74c9ae60d612ed61b6b4bc9a2371158bd836d48f093a6feb0834d695 libpcre2-32 10.46-r1 libpcre2-32-10.46-r1.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/libpcre2-32-10.46-r1.apk
+15d086380f44305b1d40ebed3baeaa27985a7db03045dc0c0e3f586baac71da6 libssl3 3.5.10-r0 libssl3-3.5.10-r0.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/libssl3-3.5.10-r0.apk
+359890bc7c4dc5fee7a85192de60a471c987e4664767288578beca60a44db2c8 musl 1.2.5-r13 musl-1.2.5-r13.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/musl-1.2.5-r13.apk
+0fb52d1d72f34cd69027258adca48db5d75b20872374c5f6bd00600f0279ddd6 musl-utils 1.2.5-r13 musl-utils-1.2.5-r13.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/musl-utils-1.2.5-r13.apk
+e0e0e3c5f3b4a37a77799a7367bb40dd38596be55f56f3bc60f2cb4b584f842c pcre2 10.46-r1 pcre2-10.46-r1.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/pcre2-10.46-r1.apk
+7d26ebbb0786a2beb702c0ccee87cbe94b112a98823ff06fae7e20a05c69268b pcre2-dev 10.46-r1 pcre2-dev-10.46-r1.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/pcre2-dev-10.46-r1.apk
+3588fbae1376094b8c73f8300bfeb7ff394d17a666d407649f06d9072a3f2094 pyc 3.12.16-r0 pyc-3.12.16-r0.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/pyc-3.12.16-r0.apk
+4bd1bf5b980cdf906c04a507258cfae8b44b3070d82b7c4cbf77ef2552bbdb06 python3 3.12.16-r0 python3-3.12.16-r0.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/python3-3.12.16-r0.apk
+b49968ff0d8e8378709d4ef6ea2e31b2e7b69b24945207b247bb6bf085ee1dce python3-pyc 3.12.16-r0 python3-pyc-3.12.16-r0.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/python3-pyc-3.12.16-r0.apk
+b1b1732e093d34ce9c1e126fbc013c9299895ed5a09615d088e220e8303e227b python3-pycache-pyc0 3.12.16-r0 python3-pycache-pyc0-3.12.16-r0.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/python3-pycache-pyc0-3.12.16-r0.apk
+a271d6491037f7037010ac98b40f7d2b81c733f425b20294ee771b6ed7571038 zlib 1.4-r0 zlib-1.4-r0.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/zlib-1.4-r0.apk
+e9358e076fa00d65ca2eb94679ff21516ed86d4253d6aa7f97cd06d251b8a024 zlib-dev 1.4-r0 zlib-dev-1.4-r0.apk https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/zlib-dev-1.4-r0.apk

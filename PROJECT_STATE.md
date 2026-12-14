@@ -55,17 +55,31 @@
 
 ## Next action
 
-Sprint 01 is **Pending Authorization**. The human reviewer authorized only the Sprint 00 closure and its local commit.
+Sprint 01 is **In Progress (37.5%)**. Task 01.03 is complete and G03 is cleared. Task 01.04 requires separate authorization.
 
 ## Carried forward
 
-- Containerlab was unavailable at preflight. Confirm current availability and Docker access and validate image provenance, resource headroom and the refreshed CIDR comparison before deploying.
+- Containerlab v0.83.0 was verified after preflight. Before full deployment, recheck Docker access, approved image provenance, resource headroom, CIDR overlap and operational authorization.
 - Verify namespaces, plane isolation, data-plane probe paths, OSPF timing, resource use, rollback and evidence completeness during separately authorized work. No experiment results have been measured.
-- Mermaid rendering remains unverified. Static syntax and document consistency checks have been performed. Distribution compatibility review remains a public release prerequisite. Follow the [roadmap approval gates](ROADMAP.md#sprints-and-gates) and the [MVP criteria](docs/00-PRD.md).
+- Mermaid visual verification is deferred to Task 01.08. Static syntax and document consistency checks have been performed. Distribution compatibility review remains a public release prerequisite. Follow the [roadmap approval gates](ROADMAP.md#sprints-and-gates) and the [MVP criteria](docs/00-PRD.md).
 
 
 ## Pre-publication license decision
 
 After Sprint 00 closure, the human reviewer selected the [MIT License](LICENSE) for publication of project artifacts, superseding Apache 2.0. NFR-04 and the public-facing documentation reflect this decision. Earlier decisions and commits remain historical records. The approved notice is Copyright (c) 2026 Jacivaldo Carvalho. Review third-party distribution terms before release.
 
-Publication and the previous push authorization are suspended. Approve a sanitized publication candidate before any push. Sprint 01 remains pending authorization.
+The pre-publication decision suspended the previous push authorization and required a sanitized publication candidate. Any future push requires explicit authorization.
+
+## Task 01.03
+
+Container Images
+
+**Status: Completed.** The Project Owner formally accepted the consolidated Task 01.03 deliverables and cleared G03. ADR-0007 is **Accepted**.
+
+- The Project Owner approved the [amd64 image identities and evidence](lab/images/frr/README.md#approved-image-identities), Docker Compose plus Containerlab `ext-container` and [protected D07 teardown](docs/adr/0007-frr-image-strategy.md#protected-teardown-d07).
+- The approved CCV-C recorded 12 PASS, 5 WARN, 3 PENDING and 0 FAIL. It covers isolated tests, one-router and one-Edge integration and documentary controls. The six-node deployment, full isolation and resource evidence remain pending.
+- [RA-001](docs/adr/0007-frr-image-strategy.md#ra-001-conditional-security-risk-acceptance) is **Accepted — Conditional** through 2027-03-13 for R1–R3 only. The CC14 exception permits the FRR writable root because its startup needs a writable PID-lock directory. Alpine ran with a read-only root. Keep `no-new-privileges` on both.
+- [Residual CVE decision](docs/adr/0007-frr-image-strategy.md#residual-cve-decision): CVE-2026-140044 is not applicable to the audited digests. CVE-2026-120221, CVE-2026-120033 and CVE-2026-119776 were conditionally accepted with the approved scope, controls and revocation triggers, no later than 2027-03-13.
+- Restricted evidence includes Stage A acquisition and SBOM, Stage B build and audit, Stage C startup and inventory, and CCV-A/B1/B2/C control records. The protected D07 evidence archive SHA-256 is `bd6af974402cafc85250324ed2dbe797620afbe691f91cae260f5d1ce9212092`. D07 verified recovery, idempotence, guard refusal and final inventories. The host comparison excluded the volatile bridge `gc_timer` only.
+
+G03 is cleared. Tasks 01.04–01.05 retain the pending full-topology, lifecycle and isolation checks. Sprint 02 retains routing, adjacencies and full data-plane bypass validation. Task 01.08 owns Mermaid visual verification. Each subsequent operational scope requires separate authorization.

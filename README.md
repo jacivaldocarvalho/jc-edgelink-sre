@@ -4,13 +4,13 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2563eb)](LICENSE)
 [![Sprint 00: Completed](https://img.shields.io/badge/Sprint%2000-Completed-15803d)](PROJECT_STATE.md#sprint-00)
-[![Sprint 01: Pending authorization](https://img.shields.io/badge/Sprint%2001-Pending%20authorization-b45309)](PROJECT_STATE.md#next-action)
+[![Sprint 01: In progress](https://img.shields.io/badge/Sprint%2001-In%20progress-b45309)](PROJECT_STATE.md#next-action)
 
 ## Project Overview
 
 JC EdgeLink SRE is an open-source lab designed to show what happens to end-to-end IPv4 traffic when a routed link fails. The planned MVP connects three Edges to three FRRouting routers in an OSPFv2 ring. It runs locally on Ubuntu 24.04 LTS with 16 GB nominal RAM, without a GPU or paid cloud services.
 
-**Current state:** Sprint 00 planning and design are complete. Sprint 01 awaits authorization. The lab, dashboards, backend, tests, and experiments are planned. No operational results have been measured.
+**Current state:** Sprint 00 is complete. Sprint 01 image and minimum integration validation is documented and Task 01.03 (Container Images) is complete, Sprint 01 is 37.5% complete, and G03 has been cleared. The full six-node deployment, routing and experiments remain planned. [Project state](PROJECT_STATE.md#task-0103) records evidence and gates.
 
 ## Motivation
 
@@ -34,13 +34,14 @@ An OSPF adjacency change tells an operator that routing state changed. It takes 
 
 ## Architecture and Topology
 
-The diagrams describe the accepted design. The local operator controls the lab through Containerlab and Docker. Probes use Edge data interfaces and traverse the router ring. Run files preserve the source evidence for analysis and the planned local backend.
+The diagrams describe the accepted design. Docker Compose owns the containers and management bridge. Containerlab attaches the data links through `ext-container`. Probes use Edge data interfaces and traverse the router ring. Run files preserve the source evidence for analysis and the planned local backend.
 
 ```mermaid
 flowchart LR
-    operator["Local operator"] --> runtime["Containerlab and Docker"]
-    runtime --> management["Local management plane"]
-    runtime --> lab["Edge and FRRouting data plane"]
+    operator["Local operator"] --> compose["Docker Compose"]
+    operator --> clab["Containerlab ext-container"]
+    compose --> management["Internal management bridge"]
+    clab --> lab["Edge and FRRouting data links"]
     management --> snapshots["Route and adjacency snapshots"]
     lab --> probes["Data-plane probe observations"]
     probes --> metrics["Prometheus, Grafana and Alertmanager"]
@@ -68,7 +69,7 @@ See the [architecture and ADRs](docs/01-ARCHITECTURE.md#decision-records) and th
 
 | Domain | Planned tools and protocols |
 | --- | --- |
-| Local lab | Ubuntu 24.04 LTS, Docker, Containerlab |
+| Local lab | Ubuntu 24.04 LTS, Docker Compose, Containerlab `ext-container` |
 | Routing | FRRouting, IPv4, OSPFv2 |
 | Active probing and observability | Blackbox Exporter, Prometheus, Grafana, Alertmanager |
 | Controlled impairments | Linux traffic control, tc/netem, for separately authorized lab profiles |
@@ -104,7 +105,8 @@ The [SLI and SLO specification](docs/04-SLO-SLI.md) defines probe loss, RTT perc
 | Stage | Scope |
 | --- | --- |
 | Sprint 00 — Completed | Requirements, architecture, security, reliability criteria, and roadmap. See the subsequent [license decision](PROJECT_STATE.md#pre-publication-license-decision). |
-| Sprints 01–02 — Pending | Containerlab and FRRouting, then OSPF routing. Sprint 01 requires authorization. |
+| Sprint 01 — In progress | 37.5% complete. Task 01.03 accepted and G03 cleared. Task 01.04 requires separate authorization. |
+| Sprint 02 — Planned | OSPF routing and full data-plane isolation tests. |
 | Sprints 03–05 — Planned | Observability, failure injection, SLIs, SLOs, alerting, and runbooks. |
 | Sprints 06–07 — Planned | Backend and persistence, followed by testing, security, and CI. Backend statement coverage of at least 80% is a future acceptance criterion. |
 | Sprints 08–09+ — Planned | Integrated MVP and future enhancements. The technical article follows human acceptance of Sprint 08. |
@@ -113,7 +115,7 @@ The [roadmap](ROADMAP.md) tracks sprint gates and expected evidence. The [projec
 
 ## Getting Started
 
-Start with the [PRD](docs/00-PRD.md) and [topology](docs/02-NETWORK-TOPOLOGY.md) to review the design. Before deployment, the [Sprint 01 prerequisites](ROADMAP.md#sprint-01-prerequisites) call for authorization, Containerlab availability, Docker access, host capacity, and a fresh CIDR check. Docker was accessible at preflight, and Containerlab was unavailable on PATH. Deployment and test entry points are planned work.
+Start with the [PRD](docs/00-PRD.md) and [topology](docs/02-NETWORK-TOPOLOGY.md) to review the design. Before deployment, the [Sprint 01 prerequisites](ROADMAP.md#sprint-01-prerequisites) call for authorization, Containerlab availability, Docker access, host capacity, and a fresh CIDR check. Docker was accessible at preflight. Containerlab v0.83.0 was subsequently verified in assisted trials. Full-lab deployment and test entry points are planned work. See the [approved lab images](lab/images/frr/README.md#approved-image-identities).
 
 ## Documentation
 

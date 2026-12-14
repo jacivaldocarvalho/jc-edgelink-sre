@@ -14,7 +14,7 @@ Use a dedicated local-only IPv4 management bridge and point-to-point data interf
 flowchart LR
     host["Host-local operator"]
     subgraph management["Management plane"]
-        bridge["Local-only Docker bridge"]
+        bridge["Compose-owned internal bridge"]
         mgmt["Node management interfaces eth0"]
         bridge --- mgmt
     end
@@ -26,9 +26,13 @@ flowchart LR
     host -->|Local management access| bridge
 ```
 
+Docker Compose owns the internal management bridge and its endpoints. Containerlab attaches only the point-to-point data links using `ext-container`; it skips creation of its unused management network. Keep the management bridge until Compose teardown, after [D07 postconditions](0007-frr-image-strategy.md#protected-teardown-d07) pass.
+
 ## Negative isolation evidence
 
 Apply the [topology test procedure](../02-NETWORK-TOPOLOGY.md#negative-bypass-test). Accept isolation only when the probes involving the disconnected Edge fail in both directions while the management plane remains reachable from the host. Retain the timestamped data and management results and verify the healthy baseline after restoring the access interface.
+
+In the minimum integration trial, removing the single data link stopped source-bound data probes in both directions while management stayed reachable between the two nodes. Full host-to-Edge reachability, the six-node bypass test and isolation under OSPF routing remain separate acceptance checks.
 
 ## Alternatives considered
 

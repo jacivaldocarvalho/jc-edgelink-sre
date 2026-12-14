@@ -1,6 +1,6 @@
 # JC EdgeLink SRE roadmap
 
-This roadmap records the original sprint sequence and full project scope. The [PRD](docs/00-PRD.md), [accepted ADRs](docs/01-ARCHITECTURE.md#decision-records) and [security and reliability requirements](docs/04-SLO-SLI.md) remain authoritative. The Sprint 00 scope reconciliation is accepted. Implementation requires separate sprint authorization. [Project state](PROJECT_STATE.md) records current authorization.
+This roadmap records the original sprint sequence and full project scope. The [PRD](docs/00-PRD.md), [architecture decisions](docs/01-ARCHITECTURE.md#decision-records) and [security and reliability requirements](docs/04-SLO-SLI.md) remain authoritative. The Sprint 00 scope reconciliation is accepted. Implementation requires separate sprint authorization. [Project state](PROJECT_STATE.md) records current authorization.
 
 ## Sprints and gates
 
@@ -9,7 +9,7 @@ Each sprint depends on human acceptance and closure of its predecessor, as appli
 | Sprint | Planned deliverables and dependencies | Acceptance evidence |
 | --- | --- | --- |
 | 00 — Planning and Documentation | Preflight, requirements, design, ADRs, security, SLOs and roadmap. The closure baseline included a license file. See the [subsequent MIT decision](PROJECT_STATE.md#pre-publication-license-decision). | QA verifies documentation, coverage and approved license text. Human approval required for closure. |
-| 01 — Containerlab and FRRouting | Local six-node lab, FRRouting images, repeatable Makefile lifecycle. Requires Containerlab and fresh address and resource checks. | Inventory, mapped links, versioned inputs and a reproducible local deployment and cleanup record. |
+| 01 — Containerlab and FRRouting | Local six-node lab with the approved [image and lifecycle strategy](docs/adr/0007-frr-image-strategy.md), Docker Compose and Containerlab `ext-container`. Implement a repeatable Makefile lifecycle with protected D07 teardown. Requires fresh address and resource checks. | Inventory, mapped links, versioned inputs and a reproducible local deployment and cleanup record. |
 | 02 — OSPF Routing | IPv4 addressing, OSPFv2 and plane isolation. Requires the lab. | Three Full adjacencies, remote Edge routes, six successful ordered data-plane pairs and negative bypass evidence. |
 | 03 — Observability | Prometheus, Blackbox Exporter and Grafana. Requires verified routes and probe isolation. | Traceable data-plane samples, correlated route and adjacency snapshots, and dashboards matching recorded observations. Stack adoption follows the accepted scope reconciliation below and requires sprint authorization. |
 | 04 — Failure Injection | Authorized single-link trials and tc/netem for approved lab-only fault profiles. Requires observability and verified rollback. | Target, fault, alternate path, stop and restoration records. Preserve the approved link-down scenario. Extra impairment profiles require human approval. |
@@ -64,6 +64,8 @@ ADR identifiers below refer to the [decision register](docs/01-ARCHITECTURE.md#d
 
 ## Sprint 01 prerequisites
 
+Task 01.03 (Container Images) is complete and G03 is cleared by the Project Owner. Sprint 01 is 37.5% complete. The approved minimum integration and D07 records support the architecture decision, with later full-topology validation still required. Tasks 01.04–01.05 require separate authorization to implement and verify node/link ownership, address scope, lifecycle and isolation. Sprint 02 requires routing and adjacency evidence and the full data-plane bypass test. See [current state](PROJECT_STATE.md#task-0103).
+
 Require formal Sprint 00 closure and separate Sprint 01 authorization. Verify Containerlab availability, authorized Docker access and capacity on the target host. Refresh the CIDR comparison and review image provenance and versions, lab-only privileges, isolation and rollback before deployment. Record any missing prerequisite as a deployment blocker. Do not infer operational readiness from documentary acceptance.
 
 ## Availability evidence completeness
@@ -76,9 +78,11 @@ Reconcile each eligible slot against one unambiguous success or failure for the 
 
 | Item | Affected gate | Required follow-up |
 | --- | --- | --- |
-| Containerlab unavailable at preflight | Sprint 01 | Confirm availability under separate authorization before deployment. |
+| Containerlab native destroy leaves external-node artifacts | Sprint 01 | Apply protected D07 teardown. Verify cleanup before Compose down and compare final inventories. |
 | Changing host routes or Docker networks | Sprints 01 and 02 and every experiment | Recheck CIDRs before deployment and validate effective management isolation and data-plane probe paths. |
-| Resource capacity, OSPF timers, namespace operations and restoration remain unverified | Sprints 01, 02 and 08 | Confirm host headroom, isolation and runtime behavior. Measure resource, detection, convergence and recovery results on the target host. |
+| Full-lab resources, routing and isolation remain unverified | Sprints 01, 02 and 08 | Verify host headroom, complete topology and isolation. Measure resource use, convergence and recovery. |
+| FRR conditional risks and shared kernel | G03 and each deployment | Check validity, daemon configuration, digest pins and runtime controls. Track security, upstream alternatives and revocation conditions in [ADR-0007](docs/adr/0007-frr-image-strategy.md). |
 | Incomplete or sparse observation windows | Sprints 03, 05 and 08 | Audit scheduled slots, coverage gaps and exclusions before issuing SLO verdicts. |
-| Mermaid rendering unverified and Ansible CLI unverified at preflight | Documentation and any future Ansible use | Render when an authorized renderer is available. Verify the CLI if later work depends on it. |
+| Mermaid visual rendering unverified | Task 01.08 | Review the rendered diagrams and record the visual results. |
+| Ansible CLI unverified at preflight | Any future Ansible use | Verify the CLI if later work depends on it. |
 | Distribution review pending | Public release | The MIT license and approved copyright notice are present. Review distribution terms before release. |
